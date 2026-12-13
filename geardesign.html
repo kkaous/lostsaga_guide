@@ -315,9 +315,28 @@ const root = new THREE.Group(); scene.add(root);
 const itemGroup = new THREE.Group(), charGroup = new THREE.Group();
 root.add(itemGroup, charGroup);
 
-// 3단 툰 그라데이션
-const toonRamp = (() => { const d = new Uint8Array([110,110,110,255, 190,190,190,255, 255,255,255,255]);
-  const t = new THREE.DataTexture(d, 3, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+// 게임식 툰 셰이딩 (용병 선택창 sp2_stage_charselect_map.ini 값 그대로)
+//  색 = 텍스처 × min(명암표(빛 방향) × 주광 + 주변광, 1) — AnimateToonShade + 곱하기 패스와 같은 계산
+//  명암표 = stage_charselect.dds 256칸, 주변광 196/185/185, 주광 191/142/111, 빛 위치 (300,300,-500) → 카메라 쪽 오른쪽 위
+const toonRamp = (() => { const rgb = Uint8Array.from(atob('RDZCRDZCRDZCRzlCRjpGSjxCSjxCSjxCSj1ESj9HSkFKSkFKTEJKT0NKT0NKUkVKUkVSVEZSVEZSV0dSVEpPV0tUV0tUWk1aWk1aXlFaXlFaXlFaY1NdY1ZgY1ZgY1ljY1ljaFtjaFtja11jbV9obV9ocGJtc2Vzc2VzdWdzeGpze21ze3F7e3F7f3N7f3N7hHV7hneAiXqGiXqGjH2MjoCMkYOMkYOMlIaMloiRmYuWmYuWnI6cnI6cn5KfopaipZifpZuipZuipZ6lrZ6lraCqraCqraOvr6Svr6Svsqeysqeytaq1tau1tay1tay1ta61ta61ubC5ubC5ubC5vbK9vbK9vbK9vba9vba9wLfAw7jDxrrGxr3Gxr3GxsDGyMHIy8TLzsfOzsfO0MnQ08zT08zT08zT08zT08zT08zT08zT1szT1szT1svW1svW08vT08vT08vT08vT08vT08vT1svW1svW1s3W1s3W1svW1svW1s/W1s/W2NDY29Hb3tfe3tfe4tne59ve5N3k5N3k5N3k4eDh4+Dj4+Dj6eHp6eHp5+Pn6eXp7Ojs7Ojs7Ons7Ons7+vv7+vv7+vv7+vv8e3x8e3x8+/z8+/z8+/z8+/z9PH09PH09PH09PH09/H39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T3/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8'), c => c.charCodeAt(0));
+  const d = new Uint8Array(256 * 4); for (let i = 0; i < 256; i++){ d.set(rgb.subarray(i * 3, i * 3 + 3), i * 4); d[i * 4 + 3] = 255; }
+  const t = new THREE.DataTexture(d, 256, 1); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
+const GAME_LIGHT = { amb: new THREE.Vector3(196, 185, 185).divideScalar(255), col: new THREE.Vector3(191, 142, 111).divideScalar(255),
+  dir: new THREE.Vector3(300, 300, 600).normalize() };
+function gameToon(mat){
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.gRamp = { value: toonRamp }; sh.uniforms.gAmb = { value: GAME_LIGHT.amb };
+    sh.uniforms.gCol = { value: GAME_LIGHT.col }; sh.uniforms.gDir = { value: GAME_LIGHT.dir };
+    sh.fragmentShader = 'uniform sampler2D gRamp; uniform vec3 gAmb; uniform vec3 gCol; uniform vec3 gDir;\n' + sh.fragmentShader.replace(
+      'vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;',
+      // 게임은 감마 보정 없이 곱하므로, 선형 공간에서는 lit^2.2 를 곱해야 화면 결과가 같음
+      'float gD = clamp(dot(normalize(normal), gDir) * 0.5 + 0.5, 0.02, 0.98);' +
+      'vec3 gLit = min(texture2D(gRamp, vec2(gD, 0.5)).rgb * gCol + gAmb, vec3(1.0));' +
+      'vec3 outgoingLight = diffuseColor.rgb * pow(gLit, vec3(2.2)) + totalEmissiveRadiance;');
+  };
+  mat.customProgramCacheKey = () => 'gameToon';
+  return mat;
+}
 
 // 배경을 캔버스에 직접 칠해야 빛 효과(가산 혼합)가 제대로 보임
 function syncBg(){ renderer.setClearColor(new THREE.Color(getComputedStyle(stage).backgroundColor), 1); }
@@ -392,8 +411,8 @@ async function buildModel(file, mats){
       pulseMats.push(mat); o.userData.fx = true; o.visible = state.fx;
     } else {
       const isSkin = !!info.skin;
-      mat = new THREE.MeshToonMaterial({ map: isSkin ? skinTexture(orig, SKIN()) : map, gradientMap:toonRamp,
-        color: isSkin && !orig ? new THREE.Color(...SKIN()) : 0xffffff, side: info.doubleSide ? THREE.DoubleSide : THREE.FrontSide });
+      mat = gameToon(new THREE.MeshToonMaterial({ map: isSkin ? skinTexture(orig, SKIN()) : map, gradientMap:toonRamp,
+        color: isSkin && !orig ? new THREE.Color(...SKIN()) : 0xffffff, side: info.doubleSide ? THREE.DoubleSide : THREE.FrontSide }));
       // 게임은 alpha_test 가 있는 재질만 투명 부분을 잘라냄 (텍스처에 알파가 있어도 보통은 불투명)
       if (!isSkin && info.cutout && info.blend !== 'alpha') mat.alphaTest = 0.5;
       if (info.blend === 'alpha'){ mat.transparent = true; mat.depthWrite = false; }
