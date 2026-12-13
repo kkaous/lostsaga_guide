@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>캐릭터 꾸미기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --panel-2:#e3e8ee; --ink:#18212b; --muted:#56606d;
+  --line:#cdd4dc; --steel:#2f4a66; --gold:#9a6a0c; --gold-soft:#f3e3bf; --warn:#b4362b; --ok:#2f7a4a;
+  --stage:#dfe5eb;
+  --display:"Black Han Sans","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161c; --panel:#1a2129; --panel-2:#232c36; --ink:#e7ebf0; --muted:#9aa5b2;
+  --line:#2f3a46; --steel:#8fb2d6; --gold:#e3b24d; --gold-soft:#3a2f17; --warn:#f07a6e; --ok:#6fcf97;
+  --stage:#1d252e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161c; --panel:#1a2129; --panel-2:#232c36; --ink:#e7ebf0; --muted:#9aa5b2;
+  --line:#2f3a46; --steel:#8fb2d6; --gold:#e3b24d; --gold-soft:#3a2f17; --warn:#f07a6e; --ok:#6fcf97;
+  --stage:#1d252e; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+
+/* 사이트 공용 메뉴 */
+.sitenav{border-bottom:1px solid var(--line);background:var(--panel)}
+.sitenav-in{margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;min-height:52px}
+.sitenav-brand{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.3px;margin-right:auto;padding:12px 0}
+.sitenav-brand b{color:var(--gold);font-weight:400}
+.sitenav-links{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
+.sitenav-links a{display:block;padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
+.sitenav-links a:hover{color:var(--ink);background:color-mix(in srgb,var(--line) 45%,transparent)}
+.sitenav-links a[aria-current=page]{color:var(--panel);background:var(--steel);font-weight:700}
+@media (max-width:520px){.sitenav-brand{margin-right:0;width:100%;padding:12px 0 2px}.sitenav-links{padding-bottom:10px}.sitenav-links a{padding:6px 9px;font-size:12.5px}}
+
+/* 머리말 */
+.head{max-width:1600px;margin:0 auto;padding:18px 16px 6px}
+.head h1{font-family:var(--display);font-weight:400;font-size:28px;margin:0;letter-spacing:.5px}
+.head h1 b{color:var(--gold);font-weight:400}
+.head p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.warn{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;padding:9px 14px;border-radius:10px;
+  background:color-mix(in srgb,var(--warn) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);font-size:13px;line-height:1.55}
+.warn svg{width:20px;height:20px;flex:none;color:var(--warn);margin-top:1px}
+.warn b{color:var(--warn)}
+
+/* 레이아웃: 왼쪽 꾸미기 패널 · 가운데 3D · (스킨을 열면) 오른쪽 스킨 패널 */
+.app{max-width:1600px;margin:0 auto;padding:10px 16px 40px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;align-items:start}
+.app.skin-open{grid-template-columns:330px minmax(0,1fr) 340px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 0}
+.card-h h2{font-size:14px;margin:0;font-weight:700}
+.muted{color:var(--muted)}
+
+.dress{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.sec{padding:10px 14px 14px}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.sec-h h3{margin:0;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.2px}
+.linkbtn{border:0;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;padding:2px 4px;border-radius:6px}
+.linkbtn:hover{color:var(--ink);background:var(--panel-2)}
+
+/* 장비 칸 (게임 장비창처럼 둥근 아이콘) */
+.gear{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gslot{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:10px 6px 8px;background:var(--panel);cursor:pointer;text-align:center;min-width:0}
+.gslot:hover{border-color:var(--steel)}
+.gslot.active{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.gico{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--steel) 22%,var(--panel-2)),var(--panel-2));border:2px solid color-mix(in srgb,var(--steel) 45%,var(--line))}
+.gico img{width:56px;height:56px;object-fit:contain;border-radius:50%}
+.gico .ph{font-size:12px;color:var(--muted);font-weight:700}
+.gslot .lab{font-size:12px;font-weight:700;color:var(--muted)}
+.gslot .nm{font-size:12.5px;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gslot .nm.none{color:var(--muted)}
+.cos{display:flex;align-items:center;gap:5px;max-width:100%;font-size:11.5px;color:var(--gold);font-weight:700;background:var(--gold-soft);border-radius:999px;padding:1px 8px 1px 2px}
+.cos img{width:18px;height:18px;object-fit:contain;flex:none}
+.cos span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pal{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;padding:0}
+.pal:hover{border-color:var(--gold)}
+.pal[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--panel)}
+.pal svg{width:17px;height:17px}
+.pal .dot{position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--panel)}
+
+/* 치장 칸 */
+.deco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dslot{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:var(--panel);cursor:pointer;min-width:0}
+.dslot:hover{border-color:var(--steel)}
+.dico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);overflow:hidden;border:2px solid var(--line)}
+.dico img{width:48px;height:48px;object-fit:contain}
+.dico .sw{width:30px;height:30px;border-radius:50%;border:3px solid}
+.dslot .lab{font-size:11px;color:var(--muted);font-weight:700}
+.dslot .nm{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 뷰어 */
+.viewer{overflow:hidden}
+@media (min-width:901px){.viewer{position:sticky;top:12px}}
+.stage{position:relative;height:min(76vh,820px);min-height:420px;background:var(--stage);border-radius:12px 12px 0 0;touch-action:none}
+.stage.night{background:#262c34}
+.stage canvas{display:block;width:100%;height:100%;border-radius:12px 12px 0 0;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);pointer-events:none}
+.stage.night .stage-msg{color:#b3bdc9}
+.hint{position:absolute;right:12px;bottom:10px;font-size:11.5px;color:var(--muted);pointer-events:none;background:color-mix(in srgb,var(--panel) 70%,transparent);padding:2px 8px;border-radius:6px}
+.hl-tag{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 8px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgb(0 0 0/.08);pointer-events:none}
+.hl-tag i{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.hl-tag.none i{background:var(--muted)}
+.hl-tag.none{font-weight:500;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;align-items:center;border-top:1px solid var(--line)}
+.tb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tb:hover{border-color:var(--steel)}
+.tb[aria-pressed=true]{background:var(--steel);border-color:var(--steel);color:var(--panel);font-weight:700}
+.tb svg{width:15px;height:15px}
+.tb-sep{flex:1}
+.seg{display:inline-flex}
+.seg .tb{border-radius:0;margin-left:-1px}
+.seg .tb:first-child{border-radius:8px 0 0 8px;margin-left:0}
+.seg .tb:last-child{border-radius:0 8px 8px 0}
+
+/* 스킨 패널 (장비 스킨 제작 페이지와 같은 기능) */
+.skin{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.skin-head{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
+.skin-head img{width:40px;height:40px;object-fit:contain;border-radius:8px;background:var(--panel-2);flex:none}
+.skin-head div{flex:1;min-width:0;line-height:1.3}
+.skin-head b{display:block;font-size:14px}
+.skin-head small{color:var(--muted);font-size:12px}
+.xbtn{border:1px solid var(--line);background:var(--panel);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;flex:none}
+.xbtn:hover{border-color:var(--steel)}
+.xbtn svg{width:16px;height:16px}
+.variants{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 0}
+.variants:empty{display:none}
+.variants .tb{padding:4px 10px;font-size:12.5px}
+.skin-note{margin:10px 14px 0;font-size:12px;color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:7px 10px}
+.skin-tools{margin:10px 14px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.tool-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tool-row > span{font-size:12.5px;font-weight:700}
+.skin-tools .tb{padding:4px 9px;font-size:12.5px}
+.swatches{display:inline-flex;gap:5px;align-items:center}
+.swatches button{width:18px;height:18px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.swatches[aria-disabled=true]{opacity:.35;pointer-events:none}
+.tool-tip{font-size:11.5px;color:var(--muted);margin:0;line-height:1.5}
+.tool-tip b{color:var(--ink);font-weight:700}
+.skin-body{padding:10px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.slot{border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.slot.hl{border-color:var(--steel)}
+.slot.pinned{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.drop{position:relative;display:block;aspect-ratio:1;background:repeating-conic-gradient(var(--panel-2) 0 25%,var(--panel) 0 50%) 0 0/16px 16px;cursor:default;touch-action:manipulation}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.drop canvas.uv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.drop .over{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--steel) 85%,transparent);color:#fff;font-weight:700;font-size:14px;opacity:0;transition:opacity .15s;text-align:center;padding:12px;pointer-events:none}
+.drop.dragging .over{opacity:1}
+.loc{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;color:var(--muted)}
+.loc:hover{border-color:var(--steel);color:var(--ink)}
+.loc[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--panel);font-weight:700}
+.loc svg{width:13px;height:13px}
+#slots[data-hl=off] .loc{display:none}
+.slot-info{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.slot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.slot-title{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.slot-title .r{display:flex;align-items:center;gap:6px}
+.slot-title b{font-size:14px}
+.slot-title b small{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--panel-2);font-variant-numeric:tabular-nums}
+.badge.size{background:var(--gold-soft);color:var(--gold)}
+.badge.mine{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.fname{font-size:12px;color:var(--muted);word-break:break-all}
+.fxnote{font-size:12px;color:var(--muted);background:var(--panel-2);border-radius:6px;padding:6px 8px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 6px;font-size:12.5px;cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--steel)}
+.btn.primary{grid-column:1/-1;background:var(--steel);border-color:var(--steel);color:var(--panel);font-weight:700;font-size:13.5px;padding:10px}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn svg{width:14px;height:14px;flex:none}
+.err{display:flex;gap:8px;align-items:flex-start;background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);color:var(--warn);border-radius:8px;padding:9px 10px;font-size:12.5px;font-weight:500}
+.err svg{width:16px;height:16px;flex:none;margin-top:2px}
+.empty{padding:22px 14px;color:var(--muted);text-align:center}
+
+/* 고르기 창 */
+dialog.pick{width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35);display:flex;flex-direction:column}
+dialog.pick:not([open]){display:none}
+dialog.pick::backdrop{background:rgb(10 14 20/.55)}
+.pk-h{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.pk-h h2{margin:0;font-size:16px;flex:1}
+.pk-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px 0}
+.pk-tools .search{flex:1;min-width:200px;position:relative;display:block}
+.pk-tools input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 12px 9px 34px;outline:none}
+.pk-tools input:focus{border-color:var(--steel)}
+.pk-tools .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.pk-count{padding:6px 16px 0;font-size:12px;color:var(--muted)}
+.pk-grid{list-style:none;margin:0;padding:10px 16px 16px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;flex:1;min-height:200px}
+.pk-grid.small{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.pk-grid button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 9px;cursor:pointer;min-width:0;height:100%}
+.pk-grid.small button{flex-direction:column;text-align:center;gap:4px;padding:8px 4px}
+.pk-grid button:hover{border-color:var(--steel)}
+.pk-grid button[aria-selected=true]{border-color:var(--gold);background:var(--gold-soft)}
+.pk-grid .ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--panel-2);overflow:hidden}
+.pk-grid .ic img{width:42px;height:42px;object-fit:contain}
+.pk-grid .ic .sw{width:28px;height:28px;border-radius:50%;border:3px solid}
+.pk-grid .tx{min-width:0;line-height:1.3;flex:1}
+.pk-grid .tx b{display:block;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-grid.small .tx b{font-size:12px;white-space:normal}
+.pk-grid .tx small{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-grid .grp{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted);padding:4px 2px 0}
+.pk-grid .off{opacity:.55}
+.pk-grid .more{grid-column:1/-1;justify-self:center;width:auto;padding:6px 14px;font-size:12.5px;color:var(--muted)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer}
+
+@media (max-width:1250px){
+  .app.skin-open{grid-template-columns:300px minmax(0,1fr)}
+  .app.skin-open .skin{grid-column:1/-1;position:static;max-height:none}
+  .app.skin-open .skin-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .app{grid-template-columns:300px minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .app,.app.skin-open{grid-template-columns:minmax(0,1fr)}
+  .dress{position:static;max-height:none}
+  .viewer{order:-1}
+  .stage{height:auto;aspect-ratio:1/1.15;min-height:0}
+  .head h1{font-size:23px}
+  .hint{display:none}
+  .gear{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gslot .nm{font-size:11.5px}
+}
+@media (max-width:520px){ .gear{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="사이트 메뉴" data-noexport><div class="sitenav-in" style="max-width:1600px"><a class="sitenav-brand" href="index.html">LOSTSAGA <b>공략</b></a><ul class="sitenav-links"><li><a href="index.html">용병 / 장비 라인업</a></li><li><a href="skill_dictionary.html">장비·기술 수치 사전</a></li><li><a href="pet_medal.html">펫 / 메달</a></li><li><a href="geardesign.html">장비 스킨 제작</a></li><li><a href="costume.html">코스튬 미리보기</a></li><li><a href="face.html">치장 미리보기</a></li><li><a href="wardrobe.html" aria-current=page>캐릭터 꾸미기</a></li></ul></div></nav>
+
+<header class="head">
+  <h1>캐릭터 <b>꾸미기</b></h1>
+  <div class="warn" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>
+    <span><b>주의!</b> 해당 자료는 "미리보기" 입니다. 인게임과 차이가 있을 수 있어요. 참고용으로만 사용하세요!</span></div>
+  <p>게임처럼 기본 치장 위에 무기·투구·갑옷·망토를 하나씩 끼워 보세요. 갑옷·투구·망토는 코스튬을 덧입을 수 있고, 장비의 <b>팔레트</b> 버튼을 누르면 그 자리에서 내 스킨을 올려 바로 확인할 수 있어요.</p>
+</header>
+
+<main class="app" id="app">
+  <!-- 꾸미기 패널 -->
+  <section class="card dress" aria-label="꾸미기">
+    <div class="sec">
+      <div class="sec-h"><h3>장비</h3><button class="linkbtn" id="undress" title="장비·코스튬을 모두 벗기">모두 벗기</button></div>
+      <div class="gear" id="gear"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>치장</h3><button class="linkbtn" id="resetDeco" title="기본 치장으로">기본으로</button></div>
+      <div class="deco" id="deco"></div>
+    </div>
+  </section>
+
+  <!-- 3D 뷰어 -->
+  <section class="card viewer" aria-label="3D 미리보기">
+    <div class="stage night" id="stage">
+      <div class="stage-msg" id="smsg">데이터를 불러오는 중…</div>
+      <div class="hint">드래그: 회전 · 휠/두 손가락: 확대 · 우클릭 드래그: 이동</div>
+      <div class="hl-tag" id="hlTag" hidden><i></i><span></span></div>
+    </div>
+    <div class="toolbar">
+      <button class="tb" id="tSpin" aria-pressed="false" title="자동 회전">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>자동 회전</button>
+      <button class="tb" id="tOutline" aria-pressed="true" title="게임처럼 외곽선 표시">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>외곽선</button>
+      <button class="tb" id="tFx" aria-pressed="true" title="빛나는 효과(이펙트) 표시">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>이펙트</button>
+      <button class="tb" id="tNight" aria-pressed="true" title="어두운 배경 (빛 효과가 게임처럼 보여요)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>어두운 배경</button>
+      <span class="seg" role="group" aria-label="보는 방향">
+        <button class="tb" id="tFront" title="정면">정면</button><button class="tb" id="tBack" title="뒷모습">뒷모습</button>
+      </span>
+      <span class="tb-sep"></span>
+      <button class="tb" id="tReset" title="시점 초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg>초기화</button>
+      <button class="tb" id="tShot" title="현재 화면을 PNG로 저장">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>스크린샷</button>
+    </div>
+  </section>
+
+  <!-- 스킨 패널 -->
+  <section class="card skin" id="skinPanel" aria-label="스킨" hidden>
+    <div class="skin-head"><img id="skIcon" alt=""><div><b id="skName"></b><small id="skSub"></small></div>
+      <button class="xbtn" id="skClose" title="스킨 패널 닫기" aria-label="스킨 패널 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="variants" id="variants"></div>
+    <div class="skin-note" id="skNote" hidden></div>
+    <div class="skin-tools">
+      <div class="tool-row">
+        <span>3D에서 파츠 위치</span>
+        <div class="seg" id="hlMode" role="group" aria-label="파츠 위치 표시 방식">
+          <button class="tb" data-m="ghost" title="나머지 부분을 반투명하게">나머지 흐리게</button><button class="tb" data-m="solo" title="그 파츠만 보이게">그 파츠만</button><button class="tb" data-m="off" title="위치 표시 끄기">끔</button>
+        </div>
+      </div>
+      <div class="tool-row">
+        <button class="tb" id="uvOn" aria-pressed="false" title="텍스처 위에 UV 선을 겹쳐서 보기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 14l6-6 4 4 6-6M10 20l4-8"/></svg>UV 선 겹쳐 보기</button>
+        <div class="swatches" id="uvColors" role="group" aria-label="UV 선 색"></div>
+      </div>
+      <p class="tool-tip" id="hlTip"></p>
+    </div>
+    <div class="skin-body" id="slots"></div>
+  </section>
+</main>
+
+<dialog class="pick" id="pick">
+  <div class="pk-h"><h2 id="pkTitle"></h2>
+    <button class="xbtn" id="pkClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="pk-tools">
+    <span class="seg" id="pkTabs" role="tablist"></span>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="pkQ" type="search" autocomplete="off" aria-label="검색"></label>
+    <label class="chk" id="pkShopWrap" hidden><input type="checkbox" id="pkShop"> 판매 중만</label>
+    <button class="tb" id="pkNone">벗기</button>
+  </div>
+  <div class="pk-count" id="pkCount"></div>
+  <ul class="pk-grid" id="pkGrid" role="listbox"></ul>
+</dialog>
+
+<template id="slotTpl">
+  <div class="slot">
+    <div class="drop">
+      <img alt="">
+      <span class="over">JPG를 여기에 놓으면 적용돼요</span>
+      <input type="file" accept=".jpg,.jpeg,image/jpeg" hidden>
+    </div>
+    <div class="slot-info">
+      <div class="slot-title"><b class="sname"></b><span class="r"><span class="badge size"></span><button class="loc" aria-pressed="false" title="3D에서 이 파츠 위치를 계속 표시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>위치</button></span></div>
+      <div class="slot-row"><span class="fname"></span><span class="badge state"></span></div>
+      <div class="fxnote" hidden>빛나는 효과에 쓰이는 이미지예요. 검은 부분은 빛이 나지 않아요.</div>
+      <div class="err" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span></span></div>
+      <div class="btns">
+        <button class="btn primary up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg>내 스킨 JPG 올리기</button>
+        <button class="btn dlTex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>원본 텍스처</button>
+        <button class="btn dlUv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>UV 가이드</button>
+        <button class="btn dlLine" style="grid-column:1/-1" title="배경 없이 UV 선만 있는 PNG — 그림 프로그램에서 맨 위 레이어로 쓰기 좋아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>UV 선만 받기 (투명 배경 PNG)</button>
+        <button class="btn reset" hidden style="grid-column:1/-1">원본으로 되돌리기</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ───────── 데이터 위치 (기존 세 페이지의 데이터를 그대로 씀) ───────── */
+const DIR = { gear:'geardesign_data/', cos:'costume_data/', face:'face_data/' };
+const SLOTS = ['weapon', 'helmet', 'armor', 'cloak'];             // 게임 장비창 순서
+const SLOT_KO = { weapon:'무기', helmet:'투구', armor:'갑옷', cloak:'망토' };
+const COS_OK = { helmet:true, armor:true, cloak:true };             // 코스튬을 덧입을 수 있는 칸
+const DECO = ['gender', 'hair', 'hairColor', 'face', 'skin', 'body'];
+const DECO_KO = { gender:'성별', hair:'머리 모양', hairColor:'머리색', face:'얼굴', skin:'피부색', body:'기본옷' };
+const DECO_LIST = { hair:'hairs', hairColor:'hairColors', face:'faces', skin:'skins', body:'bodies' };
+const $ = s => document.querySelector(s);
+const G = { gear:null, cos:null, face:null };
+const state = {
+  gender:'m', wear:{}, cos:{}, deco:{ m:{}, w:{} },
+  custom:{} /* 텍스처 이름 → {url, texture} — 장비를 바꿔도 유지 */,
+  skinKey:null /* 스킨 패널을 연 장비 칸 */, outline:true, fx:true, spin:false, night:true,
+  hl: pref('gd.hl', 'ghost'), uv: pref('gd.uv', '0') === '1', uvColor: pref('gd.uvc', '#e0245e'),
+  hover:null, pin:null, sel:null, isleHover:null
+};
+function pref(k, d){ try { return localStorage.getItem(k) ?? d; } catch { return d; } }
+function savePref(k, v){ try { localStorage.setItem(k, v); } catch {} }
+
+/* ───────── 3D 기본 ───────── */
+const stage = $('#stage');
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 5000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotate = false; controls.autoRotateSpeed = 1.4;
+const root = new THREE.Group(); scene.add(root);
+
+// 게임식 툰 셰이딩 (용병 선택창 sp2_stage_charselect_map.ini 값 그대로)
+//  색 = 텍스처 × min(명암표(빛 방향) × 주광 + 주변광, 1)
+const toonRamp = (() => { const rgb = Uint8Array.from(atob('RDZCRDZCRDZCRzlCRjpGSjxCSjxCSjxCSj1ESj9HSkFKSkFKTEJKT0NKT0NKUkVKUkVSVEZSVEZSV0dSVEpPV0tUV0tUWk1aWk1aXlFaXlFaXlFaY1NdY1ZgY1ZgY1ljY1ljaFtjaFtja11jbV9obV9ocGJtc2Vzc2VzdWdzeGpze21ze3F7e3F7f3N7f3N7hHV7hneAiXqGiXqGjH2MjoCMkYOMkYOMlIaMloiRmYuWmYuWnI6cnI6cn5KfopaipZifpZuipZuipZ6lrZ6lraCqraCqraOvr6Svr6Svsqeysqeytaq1tau1tay1tay1ta61ta61ubC5ubC5ubC5vbK9vbK9vbK9vba9vba9wLfAw7jDxrrGxr3Gxr3GxsDGyMHIy8TLzsfOzsfO0MnQ08zT08zT08zT08zT08zT08zT08zT1szT1szT1svW1svW08vT08vT08vT08vT08vT08vT1svW1svW1s3W1s3W1svW1svW1s/W1s/W2NDY29Hb3tfe3tfe4tne59ve5N3k5N3k5N3k4eDh4+Dj4+Dj6eHp6eHp5+Pn6eXp7Ojs7Ojs7Ons7Ons7+vv7+vv7+vv7+vv8e3x8e3x8+/z8+/z8+/z8+/z9PH09PH09PH09PH09/H39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T39/T3/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8'), c => c.charCodeAt(0));
+  const d = new Uint8Array(256 * 4); for (let i = 0; i < 256; i++){ d.set(rgb.subarray(i * 3, i * 3 + 3), i * 4); d[i * 4 + 3] = 255; }
+  const t = new THREE.DataTexture(d, 256, 1); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
+const GAME_LIGHT = { amb: new THREE.Vector3(196, 185, 185).divideScalar(255), col: new THREE.Vector3(191, 142, 111).divideScalar(255),
+  dir: new THREE.Vector3(300, 300, 600).normalize() };
+function gameToon(mat){
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.gRamp = { value: toonRamp }; sh.uniforms.gAmb = { value: GAME_LIGHT.amb };
+    sh.uniforms.gCol = { value: GAME_LIGHT.col }; sh.uniforms.gDir = { value: GAME_LIGHT.dir };
+    sh.fragmentShader = 'uniform sampler2D gRamp; uniform vec3 gAmb; uniform vec3 gCol; uniform vec3 gDir;\n' + sh.fragmentShader.replace(
+      'vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;',
+      'float gD = clamp(dot(normalize(normal), gDir) * 0.5 + 0.5, 0.02, 0.98);' +
+      'vec3 gLit = min(texture2D(gRamp, vec2(gD, 0.5)).rgb * gCol + gAmb, vec3(1.0));' +
+      'vec3 outgoingLight = diffuseColor.rgb * pow(gLit, vec3(2.2)) + totalEmissiveRadiance;');
+  };
+  mat.customProgramCacheKey = () => 'gameToon';
+  return mat;
+}
+
+function syncBg(){ renderer.setClearColor(new THREE.Color(getComputedStyle(stage).backgroundColor), 1); }
+syncBg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncBg);
+function resize(){ const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
+  renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+const clock = new THREE.Clock(), pulseMats = [], hlMats = [];
+let lastT = null;
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(), dt = Math.min(0.05, t - (lastT ?? t)); lastT = t;
+  for (const m of pulseMats){
+    if (m.userData.wave){ const [b, f, ph, a] = m.userData.wave; const v = Math.max(0, b + a * Math.sin(2 * Math.PI * (f * t + ph))); m.color.setRGB(v, v, v); }
+    if (m.userData.dim != null) m.opacity = m.userData.dim;
+  }
+  if (hlMats.length){ const k = 0.16 + 0.12 * Math.sin(t * 4.5); for (const m of hlMats) m.emissive.setRGB(k, k * 0.72, k * 0.15); }
+  if (state.fx) updateFx(dt);
+  camAnim(); controls.update(); renderer.render(scene, camera);
+});
+
+/* ───────── 모델 불러오기 ───────── */
+const gltf = new GLTFLoader(), texLoader = new THREE.TextureLoader();
+const meshCache = new Map(), texCache = new Map();
+const loadGLB = (base, f) => { const u = base + f; if (!meshCache.has(u)) meshCache.set(u, gltf.loadAsync(u)); return meshCache.get(u); };
+function prepTex(t){ t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
+const loadTex = (base, f) => { const u = base + f; if (!texCache.has(u)) texCache.set(u, texLoader.loadAsync(u).then(prepTex)); return texCache.get(u); };
+
+const curDeco = () => state.deco[state.gender];
+const FD = () => G.face?.[state.gender];
+const itemOf = (t, code) => (FD()?.[DECO_LIST[t]] || []).find(x => x.code == code);
+const skinItem = () => itemOf('skin', curDeco().skin);
+const SKIN = () => (skinItem()?.color || [242, 209, 140]).map(v => v / 255);
+const c01 = a => a.map(v => +(v / 255).toFixed(3));
+
+// 맨살 재질: 텍스처 알파만큼 텍스처, 나머지는 피부색 (게임 blend_texture_alpha + tfactor)
+const skinTexCache = new Map();
+function skinTexture(orig, skin){
+  if (!orig?.image) return null;
+  const key = orig.uuid + '|' + skin.join(',');
+  if (skinTexCache.has(key)) return skinTexCache.get(key);
+  const im = orig.image, cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height;
+  const c = cv.getContext('2d'); c.fillStyle = `rgb(${skin.map(v => Math.round(v * 255)).join(',')})`;
+  c.fillRect(0, 0, cv.width, cv.height); c.drawImage(im, 0, 0);
+  const t = prepTex(new THREE.CanvasTexture(cv)); skinTexCache.set(key, t); return t;
+}
+const outlines = [];
+function addOutline(mesh, info, color){
+  const mat = new THREE.ShaderMaterial({
+    uniforms:{ c:{ value:new THREE.Color(...(color || info.outline)) }, w:{ value:(info.outlineWidth || 1) * 0.32 } },
+    vertexShader:'uniform float w; void main(){ vec3 p = position + normal * w; gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.); }',
+    fragmentShader:'uniform vec3 c; void main(){ gl_FragColor = vec4(c,1.); }', side:THREE.BackSide });
+  const ol = new THREE.Mesh(mesh.geometry, mat); ol.visible = state.outline; ol.userData.outline = true;
+  outlines.push(ol); mesh.add(ol);
+}
+const scrollers = [];
+function scrolled(t, sc){ const c = t.clone(); c.needsUpdate = true; c.wrapS = c.wrapT = THREE.RepeatWrapping; scrollers.push({ t:c, u:sc[0], v:sc[1] }); return c; }
+const texUsers = new Map(); // 장비 텍스처 이름 → 그 텍스처를 쓰는 재질 (스킨 교체용)
+
+/* opt: { slot: 장비 칸 이름(스킨 교체·위치 표시용) } */
+async function buildModel(base, file, mats, opt = {}){
+  const g = (await loadGLB(base, file)).scene.clone(true);
+  const meshes = []; g.traverse(o => o.isMesh && meshes.push(o));
+  const sk = skinItem(), skinOl = sk ? c01(sk.outline) : null;
+  for (const o of meshes){
+    const info = mats[parseInt((o.material.name || 'm0').slice(1)) || 0] || {};
+    const orig = info.texFile ? await loadTex(base, info.texFile).catch(() => null) : null;
+    const mine = opt.slot && info.tex && !info.skin ? state.custom[info.tex]?.texture : null;
+    const tex0 = mine || (info.scroll && orig ? scrolled(orig, info.scroll) : orig);
+    let mat;
+    if (info.blend === 'add'){
+      // 게임과 같은 가산 혼합 (scene_blend add)
+      mat = new THREE.MeshBasicMaterial({ map:tex0, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+        side: info.doubleSide ? THREE.DoubleSide : THREE.FrontSide });
+      mat.userData.glow = true;
+      if (info.wave) mat.userData.wave = info.wave;
+      pulseMats.push(mat);
+      o.userData.fx = true; o.visible = state.fx;
+    } else if (info.unlit && !info.skin){
+      mat = new THREE.MeshBasicMaterial({ map:tex0, side: info.doubleSide ? THREE.DoubleSide : THREE.FrontSide });
+      if (info.alpha && info.blend !== 'normal'){ mat.transparent = true; mat.depthWrite = false; }
+      else if (info.alpha && info.cutout) mat.alphaTest = 0.5;
+      if (info.outline) addOutline(o, info);
+    } else {
+      const isSkin = !!info.skin;
+      mat = gameToon(new THREE.MeshToonMaterial({ map: isSkin ? skinTexture(orig, SKIN()) : tex0, gradientMap:toonRamp,
+        color: isSkin && !orig ? new THREE.Color(...SKIN()) : 0xffffff, side: info.doubleSide ? THREE.DoubleSide : THREE.FrontSide }));
+      if (!isSkin && info.cutout && info.blend !== 'alpha') mat.alphaTest = 0.5;
+      if (info.blend === 'alpha'){ mat.transparent = true; mat.depthWrite = false; }
+      if (info.blend === 'mul'){ mat.transparent = true; mat.depthWrite = false; mat.blending = THREE.MultiplyBlending; mat.premultipliedAlpha = true; }
+      // 맨살 외곽선 = 피부색의 outline (게임 값)
+      if (info.outline) addOutline(o, info, isSkin && skinOl ? skinOl : null);
+    }
+    o.material = mat;
+    if (opt.slot){
+      o.userData.slot = opt.slot; o.userData.tex = info.skin ? null : info.tex;
+      if (!info.skin && info.tex){ if (!texUsers.has(info.tex)) texUsers.set(info.tex, { orig, mats:[] }); texUsers.get(info.tex).mats.push(mat); }
+    }
+    // 반사광 패스 (게임 AnimateSpecular)
+    if (info.spec){
+      const st = await loadTex(base, info.spec.texFile).catch(() => null);
+      if (st){
+        const c = info.spec.color.map(v => v * info.spec.lv);
+        const sm = new THREE.ShaderMaterial({
+          uniforms:{ map:{ value:st }, sc:{ value:new THREE.Vector3(...c) }, pw:{ value:info.spec.power }, L:{ value:new THREE.Vector3(1, 2, 1.5).normalize() } },
+          vertexShader:'varying vec3 vN; varying vec3 vV; varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+          fragmentShader:'uniform sampler2D map; uniform vec3 sc; uniform float pw; uniform vec3 L; varying vec3 vN; varying vec3 vV; varying vec2 vUv; void main(){ vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; vec3 h = normalize(L + normalize(vV)); float s = pow(max(dot(n, h), 0.), pw); gl_FragColor = vec4(texture2D(map, vUv).rgb * sc * s, 1.); }',
+          transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:mat.side, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-2 });
+        const sp = new THREE.Mesh(o.geometry, sm); sp.userData.extra = true; o.add(sp);
+      }
+    }
+    // 재질의 추가 빛 패스
+    for (const gl of info.glow || []){
+      const gt = await loadTex(base, gl.texFile).catch(() => null); if (!gt) continue;
+      const gm = new THREE.MeshBasicMaterial({ map: gl.scroll ? scrolled(gt, gl.scroll) : gt, blending:THREE.AdditiveBlending,
+        transparent:true, depthWrite:false, side:mat.side, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-2 });
+      if (gl.wave){ gm.userData.wave = gl.wave; pulseMats.push(gm); }
+      const ov = new THREE.Mesh(o.geometry, gm); ov.userData.fx = true; ov.userData.extra = true; ov.visible = state.fx; o.add(ov);
+    }
+  }
+  return g;
+}
+
+/* ───────── 장착 이펙트 (코스튬 페이지와 같음) ───────── */
+const FLIP = new THREE.Matrix4().makeScale(1, 1, -1);
+const PLANE = new THREE.PlaneGeometry(1, 1);
+const fxSystems = [];
+const keyAt = (keys, t) => {
+  if (!keys?.length) return null;
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]){
+    const a = keys[i-1], b = keys[i], k = (t - a[0]) / ((b[0] - a[0]) || 1);
+    return a.slice(1).map((v, j) => v + (b[j+1] - v) * k);
+  }
+  return keys[keys.length - 1].slice(1);
+};
+const rnd = r => r[0] + Math.random() * ((r[1] ?? r[0]) - r[0]);
+const toThree = m => FLIP.clone().multiply(m).multiply(FLIP);
+const gq = q => new THREE.Quaternion(q[0], q[1], q[2], q[3]);
+async function buildFx(base, list, bones){
+  const out = new THREE.Group(); out.userData.fx = true; out.userData.fxRoot = true; out.visible = state.fx;
+  const boneMat = name => { const b = bones?.[name] || bones?.['bip01'], m = new THREE.Matrix4(); if (b) m.set(...b); return m; };
+  for (const e of list || []){
+    const Gp = new THREE.Group(); Gp.matrixAutoUpdate = false;
+    Gp.matrix.copy(toThree(boneMat(e.bone).multiply(new THREE.Matrix4().compose(new THREE.Vector3(...e.pos), gq(e.rot).normalize(), new THREE.Vector3(1,1,1)))));
+    const sys = { e, G:Gp, parts:[], acc:0 };
+    if (e.kind === 'm'){
+      const model = await buildModel(base, e.file, e.materials).catch(() => null); if (!model) continue;
+      model.traverse(o => { if (o.isMesh && !o.userData.outline) o.userData.fx = true; });
+      const sc = keyAt(e.scale, 0) || [1,1,1];
+      const r = new THREE.Matrix4();
+      if (e.srot) r.makeRotationAxis(new THREE.Vector3(e.srot[0], e.srot[1], e.srot[2]).normalize(), THREE.MathUtils.degToRad(e.srot[3]));
+      const m = new THREE.Matrix4().makeTranslation(...e.epos).multiply(r).multiply(new THREE.Matrix4().makeScale(sc[0], sc[1], sc[2]));
+      model.matrixAutoUpdate = false; model.matrix.copy(toThree(m));
+      Gp.add(model);
+    } else {
+      const t = await loadTex(base, e.texFile).catch(() => null); if (!t) continue;
+      sys.sub = e.blend.includes('sub'); sys.map = t;
+      for (let i = 0; i < Math.min(e.start, e.quota); i++) spawn(sys);
+      const pre = Math.min(Math.max(e.life[0], e.life[1] ?? 0) / 1000 * 0.47, 5);
+      for (let k = 0; k < pre * 20; k++) stepFx(sys, 0.05, false);
+    }
+    out.add(Gp); fxSystems.push(sys);
+  }
+  return out;
+}
+function spawn(s){
+  const e = s.e, alive = s.parts.filter(p => !p.dead).length;
+  if (alive >= Math.min(e.quota || 10, 150)) return;
+  let p = s.parts.find(q => q.dead);
+  if (!p){
+    const mat = new THREE.MeshBasicMaterial({ map:s.map, transparent:true, depthWrite:false, side:THREE.DoubleSide });
+    if (s.sub){ mat.blending = THREE.CustomBlending; mat.blendEquation = THREE.ReverseSubtractEquation; mat.blendSrc = THREE.SrcAlphaFactor; mat.blendDst = THREE.OneFactor;
+      mat.blendEquationAlpha = THREE.AddEquation; mat.blendSrcAlpha = THREE.ZeroFactor; mat.blendDstAlpha = THREE.OneFactor; }
+    else if (e.blend === 'add') mat.blending = THREE.AdditiveBlending;
+    p = { mesh:new THREE.Mesh(PLANE, mat) }; p.mesh.userData.fx = true; p.mesh.userData.particle = true; s.G.add(p.mesh); s.parts.push(p);
+  }
+  const a = e.area || [0,0,0];
+  p.pos = new THREE.Vector3(e.epos[0] + (Math.random() - .5) * a[0], e.epos[1] + (Math.random() - .5) * a[1], e.epos[2] + (Math.random() - .5) * a[2]);
+  const dir = new THREE.Vector3(...e.edir).normalize();
+  if (e.eangle > 0){
+    const ang = THREE.MathUtils.degToRad(e.eangle) * Math.random(), perp = new THREE.Vector3(1,0,0).cross(dir);
+    if (perp.lengthSq() < 1e-6) perp.set(0,0,1).cross(dir);
+    dir.applyAxisAngle(perp.normalize().applyAxisAngle(dir, Math.random() * Math.PI * 2), ang);
+  }
+  p.vel = dir.multiplyScalar(rnd(e.speed));
+  p.age = 0; p.life = Math.max(50, rnd(e.life)); p.dead = false;
+  p.w = rnd(e.w); p.h = rnd(e.h);
+  p.rot = THREE.MathUtils.degToRad(e.texrot ? rnd(e.texrot.range) : (e.tex0 ? rnd(e.tex0) : 0));
+  p.rs = e.texrot ? rnd(e.texrot.speed) : 0;
+  p.mesh.visible = true;
+}
+const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _z = new THREE.Vector3(0,0,1);
+function stepFx(s, dt, orient = true){
+  const e = s.e;
+  if (e.kind === 'm') return;
+  s.acc += (e.rate || 0) * dt;
+  while (s.acc >= 1){ s.acc -= 1; spawn(s); }
+  let camQ = null;
+  if (orient){ s.G.updateWorldMatrix(true, false); s.G.getWorldQuaternion(_q2).invert(); camQ = _q2.multiply(camera.quaternion); }
+  const cd = new THREE.Vector3(e.cdir[0], e.cdir[1], -e.cdir[2]).normalize();
+  const fixed = e.bb !== 'point' && e.fixed, axial = e.bb !== 'point' && !e.fixed;
+  const base = fixed ? new THREE.Quaternion().setFromUnitVectors(_z, cd) : null;
+  let camL = null;
+  if (axial && orient){ s.G.updateWorldMatrix(true, false); camL = s.G.worldToLocal(camera.position.clone()); }
+  for (const p of s.parts){
+    if (p.dead) continue;
+    p.age += dt * 1000;
+    const t = p.age / p.life;
+    if (t >= 1){ p.dead = true; p.mesh.visible = false; continue; }
+    if (e.force) p.vel.x += e.force[0] * dt, p.vel.y += e.force[1] * dt, p.vel.z += e.force[2] * dt;
+    p.pos.addScaledVector(p.vel, dt);
+    p.rot += p.rs * dt;
+    const sc = keyAt(e.scale, t) || [1,1], col = keyAt(e.color, t) || [255,255,255], al = (keyAt(e.alpha, t) || [1])[0];
+    p.mesh.position.set(p.pos.x, p.pos.y, -p.pos.z);
+    p.mesh.scale.set(p.w * sc[0], p.h * (sc[1] ?? sc[0]), 1);
+    if (fixed) p.mesh.quaternion.copy(base).multiply(_q.setFromAxisAngle(_z, p.rot));
+    else if (axial && camL){
+      const toC = camL.clone().sub(p.mesh.position), right = new THREE.Vector3().crossVectors(cd, toC).normalize(), nrm = new THREE.Vector3().crossVectors(right, cd);
+      p.mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, cd, nrm)).multiply(_q.setFromAxisAngle(_z, p.rot));
+    }
+    else if (camQ) p.mesh.quaternion.copy(camQ).multiply(_q.setFromAxisAngle(_z, p.rot));
+    const k = e.m2x ? 2 / 255 : 1 / 255, m = p.mesh.material;
+    m.color.setRGB(col[0] * k, col[1] * k, col[2] * k); m.opacity = Math.max(0, Math.min(1, al));
+  }
+}
+function updateFx(dt){
+  for (const sc of scrollers){ sc.t.offset.x += sc.u * dt; sc.t.offset.y += sc.v * dt; }
+  for (const s of fxSystems){
+    let o = s.G, vis = true;
+    while (o){ if (!o.visible){ vis = false; break; } o = o.parent; }
+    if (vis) stepFx(s, dt);
+  }
+}
+
+/* ───────── 도우미 ───────── */
+const gearById = new Map(), packById = new Map();
+const cur = it => (state.gender === 'w' && it.female) ? it.female : it;
+const partsOf = v => v.parts || [{ role:'equip', mesh:v.mesh, file:v.file, materials:v.materials }];
+const UNIQUE_RE = /^크로노/;
+const gradeOf = it => it.merc ? '' : (it.unique || UNIQUE_RE.test(it.name)) ? '유니크 장비' : it.rare ? '레어 장비' : '';
+function iconSrc(it){
+  const b = it?.icon && G.gear?.icons?.[it.icon]; if (!b) return '';
+  return `data:image/${b.startsWith('iVBOR') ? 'png' : b.startsWith('/9j/') ? 'jpeg' : 'webp'};base64,${b}`;
+}
+const cosIcon = it => it?.icon ? DIR.cos + it.icon : '';
+const faceIcon = it => it?.icon ? DIR.face + it.icon : '';
+const cosParts = it => (state.gender === 'w' && it.w) ? it.w : (it.m || []);
+const cosFx = it => (state.gender === 'w' && it.fx?.w) || it.fx?.m || [];
+const cosHasModel = it => (it?.m || []).length > 0;
+function wornGear(k){ const w = state.wear[k]; return w ? gearById.get(w.code) : null; }
+function wornVariant(k){ const it = wornGear(k); if (!it) return null; const vs = cur(it).variants; return vs[state.wear[k].v] || vs[0]; }
+function wornCos(k){ const c = state.cos[k]; const p = c && packById.get(c); return p?.items[k] || null; }
+function loadImage(src){ return new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
+function download(href, name){ const a = document.createElement('a'); a.href = href; a.download = name; document.body.append(a); a.click(); a.remove(); }
+function msg(t){ const m = $('#smsg'); m.hidden = !t; m.innerHTML = t || ''; }
+const rgb = a => `rgb(${a.join(',')})`;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+/* ───────── 저장 (이 브라우저에) ───────── */
+function save(){ savePref('wd.state', JSON.stringify({ gender:state.gender, wear:state.wear, cos:state.cos, deco:state.deco })); }
+function restore(){
+  try {
+    const s = JSON.parse(pref('wd.state', 'null')); if (!s) return;
+    state.gender = s.gender === 'w' ? 'w' : 'm';
+    for (const k of SLOTS){ const w = s.wear?.[k]; if (w && gearById.get(w.code)?.cat === k) state.wear[k] = w; }
+    for (const k of Object.keys(COS_OK)){ const c = s.cos?.[k]; if (c && packById.get(c)?.items[k]) state.cos[k] = c; }
+    for (const g of ['m','w']) Object.assign(state.deco[g], s.deco?.[g] || {});
+  } catch {}
+}
+function fixDeco(){
+  for (const g of ['m','w']){
+    const F = G.face?.[g]; if (!F) continue;
+    const d = state.deco[g];
+    for (const t of Object.keys(DECO_LIST)){
+      const lst = F[DECO_LIST[t]] || [];
+      if (!lst.length){ delete d[t]; continue; }
+      if (!lst.some(x => x.code == d[t])) d[t] = F.default?.[t] ?? lst[0].code;
+    }
+  }
+}
+
+/* ───────── 캐릭터 조립 ─────────
+   게임처럼: 기본 치장(얼굴·머리·기본옷·손) 위에 장비 → 코스튬이 있으면 코스튬이 그 부위 겉모습을 덮음
+   투구의 hair_change: 0(없음) = 반쯤 가린 머리(halfhair), 1 = 머리 숨김, 2 = 묶은 머리(bindhair), 3 = 그대로 */
+function effective(k){
+  const c = wornCos(k), gi = wornGear(k);
+  if (c && cosHasModel(c)) return { kind:'cos', it:c };
+  if (gi) return { kind:'gear', it:gi, v:wornVariant(k) };
+  return null;
+}
+function hairMode(){
+  const h = effective('helmet'); if (!h) return 'full';
+  const gi = state.gender === 'w' ? 1 : 0;
+  let code = '';
+  if (h.kind === 'cos') code = String(h.it.hair?.[gi] ?? '');
+  else code = String(cur(h.it).hair?.[h.v.key]?.[gi] ?? h.it.hair?.[h.v.key]?.[gi] ?? '');
+  code = code.trim();
+  return code === '1' ? 'none' : code === '2' ? 'bind' : code === '3' ? 'full' : 'half';
+}
+function hideFace(){ const h = effective('helmet'); return !!h && !!(h.it.noFace); }
+function hairMats(hair, part){
+  const col = hair.colors?.[curDeco().hairColor] || hair.colors?.['1'] || Object.values(hair.colors || {})[0];
+  return part.materials.map((m, i) => (part.slots || []).includes(i) && col
+    ? { ...m, texFile: col.texFile, ...(col.outline ? { outline: c01(col.outline) } : {}) } : m);
+}
+function charSrc(){ const c = G.cos || G.gear; return (state.gender === 'w' && c?.characterW) || c?.character; }
+
+let token = 0, firstFrame = true;
+async function rebuild(){
+  const my = ++token, gd = state.gender, F = FD(), d = curDeco();
+  msg('불러오는 중…');
+  try {
+    pulseMats.length = 0; outlines.length = 0; fxSystems.length = 0; scrollers.length = 0; texUsers.clear();
+    const jobs = [];
+    const add = (p, role, extra = {}) => jobs.push(p.then(g => { if (g){ g.userData.role = role; Object.assign(g.userData, extra); } return g; }));
+    // 입은 부위 → 몸·손 대신할지
+    const eff = Object.fromEntries(SLOTS.map(k => [k, effective(k)]));
+    const roles = new Set();
+    const armor = eff.armor;
+    if (armor) for (const p of armor.kind === 'cos' ? cosParts(armor.it) : partsOf(armor.v)) roles.add(p.role);
+    // 기본 치장
+    const face = itemOf('face', d.face), hair = itemOf('hair', d.hair), body = itemOf('body', d.body);
+    if (face && !hideFace()){
+      add(buildModel(DIR.face, face.file, face.materials), 'face');
+      if (face.fx?.length) add(buildFx(DIR.face, face.fx, G.face.bones), 'fx');
+    }
+    const hm = hairMode();
+    if (hair && hm !== 'none'){
+      const part = (hm !== 'full' && hair[hm]) || hair;
+      add(buildModel(DIR.face, part.file, hairMats(hair, part)), 'hair');
+    }
+    const ch = charSrc();
+    if (!roles.has('body')){
+      if (body) add(buildModel(DIR.face, body.file, body.materials), 'body');
+      else { const p = ch?.parts.find(x => x.role === 'body'); if (p) add(buildModel(G.cos ? DIR.cos : DIR.gear, p.file, p.materials), 'body'); }
+    }
+    if (!roles.has('hand')){ const p = ch?.parts.find(x => x.role === 'hand'); if (p) add(buildModel(G.cos ? DIR.cos : DIR.gear, p.file, p.materials), 'hand'); }
+    // 장비 · 코스튬
+    for (const k of SLOTS){
+      const e = eff[k];
+      if (e?.kind === 'gear') for (const p of partsOf(e.v)) add(buildModel(DIR.gear, p.file, p.materials, { slot:k }), 'gear', { slot:k });
+      if (e?.kind === 'cos') for (const p of cosParts(e.it)) add(buildModel(DIR.cos, p.file, p.materials), 'cos', { slot:k });
+      const c = wornCos(k);
+      if (c && cosFx(c).length) add(buildFx(DIR.cos, cosFx(c), G.cos.bones), 'fx', { slot:k });
+    }
+    const groups = (await Promise.all(jobs)).filter(Boolean);
+    if (my !== token) return;
+    root.clear(); groups.forEach(g => root.add(g));
+    root.traverse(o => { if (o.userData.outline) o.visible = state.outline; if (o.userData.fx && !o.userData.particle) o.visible = state.fx; });
+    msg('');
+    if (gd !== state.gender) return;
+    applyHighlight();
+    if (firstFrame){ firstFrame = false; frame(true); }
+  } catch(e){ console.error(e); if (my === token) msg('모델을 불러오지 못했어요.'); }
+}
+
+/* ───────── 카메라 ───────── */
+let anim = null;
+function camAnim(){
+  if (!anim) return;
+  const k = Math.min(1, (performance.now() - anim.t0) / 450), e = 1 - Math.pow(1 - k, 3);
+  camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.c0, anim.c1, e);
+  if (k >= 1) anim = null;
+}
+function frame(reset, smooth){
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  for (const g of root.children) if (!g.userData.fxRoot && g.userData.role !== 'fx') box.expandByObject(g);
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.y * 0.55, Math.max(s.x, s.z) * 0.62, 8);
+  const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.98;
+  const dir = new THREE.Vector3(0.18, 0.12, 1).normalize();
+  const p1 = c.clone().add(dir.multiplyScalar(d));
+  camera.near = d / 100; camera.far = d * 30; camera.updateProjectionMatrix();
+  controls.minDistance = r * 0.2; controls.maxDistance = d * 4;
+  if (smooth) anim = { t0:performance.now(), p0:camera.position.clone(), p1, c0:controls.target.clone(), c1:c };
+  else { anim = null; camera.position.copy(p1); controls.target.copy(c); }
+}
+function look(dirZ){
+  const t = controls.target, dist = camera.position.distanceTo(t);
+  const p1 = t.clone().add(new THREE.Vector3(0.12 * dirZ, 0.12, dirZ).normalize().multiplyScalar(dist));
+  anim = { t0:performance.now(), p0:camera.position.clone(), p1, c0:t.clone(), c1:t.clone() };
+  if (state.spin) $('#tSpin').click();
+}
+
+/* ───────── 왼쪽 패널: 장비 칸 · 치장 칸 ───────── */
+const PAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/><circle cx="17" cy="11" r="1.2"/></svg>';
+function renderGear(){
+  const box = $('#gear'); box.textContent = '';
+  for (const k of SLOTS){
+    const it = wornGear(k), c = state.cos[k] ? wornCos(k) : null;
+    const el = document.createElement('div'); el.className = 'gslot'; el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.classList.toggle('active', state.skinKey === k);
+    el.title = `${SLOT_KO[k]} 고르기`;
+    const ic = iconSrc(it);
+    el.innerHTML = `<span class="gico">${ic ? `<img alt="" src="${ic}">` : `<span class="ph">${SLOT_KO[k]}</span>`}</span>
+      <span class="lab">${SLOT_KO[k]}</span><span class="nm${it ? '' : ' none'}">${esc(it ? it.name : '없음')}</span>`;
+    if (c){ const chip = document.createElement('span'); chip.className = 'cos'; chip.title = '코스튬: ' + c.name;
+      chip.innerHTML = `${cosIcon(c) ? `<img alt="" src="${cosIcon(c)}">` : ''}<span>${esc(c.name)}</span>`; el.append(chip); }
+    const slots = it ? cur(it).slots : [];
+    if (it && slots.length){
+      const b = document.createElement('button'); b.className = 'pal'; b.title = '스킨 (텍스처 보기·내 스킨 올리기)'; b.setAttribute('aria-label', `${SLOT_KO[k]} 스킨`);
+      b.setAttribute('aria-pressed', state.skinKey === k); b.innerHTML = PAL_SVG + (slots.some(s => state.custom[s.tex]) ? '<i class="dot"></i>' : '');
+      b.onclick = e => { e.stopPropagation(); openSkin(state.skinKey === k ? null : k); };
+      el.append(b);
+    }
+    el.onclick = () => openPicker(k);
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPicker(k); } };
+    box.append(el);
+  }
+}
+function decoIcon(t, it){
+  if (t === 'gender') return `<span style="font-size:22px">${state.gender === 'w' ? '♀' : '♂'}</span>`;
+  if (!it) return '';
+  if (t === 'skin') return `<span class="sw" style="background:${rgb(it.color)};border-color:${rgb(it.outline)}"></span>`;
+  return faceIcon(it) ? `<img alt="" src="${faceIcon(it)}" loading="lazy">` : '';
+}
+function renderDeco(){
+  const box = $('#deco'); box.textContent = '';
+  for (const t of DECO){
+    if (t !== 'gender' && !(FD()?.[DECO_LIST[t]] || []).length) continue;
+    const it = t === 'gender' ? null : itemOf(t, curDeco()[t]);
+    const b = document.createElement('button'); b.className = 'dslot'; b.title = `${DECO_KO[t]} 고르기`;
+    b.innerHTML = `<span class="dico">${decoIcon(t, it)}</span><span class="lab">${DECO_KO[t]}</span>
+      <span class="nm">${esc(t === 'gender' ? (state.gender === 'w' ? '인간 여성' : '인간 남성') : it?.name || '-')}</span>`;
+    b.onclick = () => openPicker('deco:' + t);
+    box.append(b);
+  }
+}
+function renderAll(){ renderGear(); renderDeco(); }
+
+/* ───────── 고르기 창 ───────── */
+const nz = s => String(s || '').replace(/\s+/g, '').toLowerCase();
+const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const chosung = s => [...String(s || '')].map(c => { const k = c.charCodeAt(0) - 0xAC00; return k >= 0 && k < 11172 ? CHO[Math.floor(k / 588)] : c; }).join('');
+const isCho = s => /^[ㄱ-ㅎ]+$/.test(s);
+// 장비 검색: 장비 스킨 제작 페이지와 같은 단축어 규칙 (릴리모, 퓨리갑, 얼신무 …)
+const CAT_KO = { weapon:'무기', armor:'갑옷', helmet:'투구', cloak:'망토' };
+const SLOTCH = {'무기':['무'],'갑옷':['갑','의상'],'투구':['모','투'],'망토':['망']};
+const SLOTWORD = /\s*(갑옷|의상|슈트|아머|투구|모자|서클릿|헬멧|머리장식|머리띠|두건|가면|마스크|고글|복면|터번|망토|장신구|날개|무기)$/;
+const base = s => String(s||'').replace(/^(\d차|궁극)\s*/,'').replace(/^고급\s*/,'').trim();
+let ALIAS = null;
+function buildAliases(){
+  ALIAS = [new Map(), new Map(), new Map()];
+  const add = (t, a, code) => { a = nz(a); if (!a) return; const M = ALIAS[t]; if (!M.has(a)) M.set(a, new Set()); M.get(a).add(code); };
+  const items = G.gear.items;
+  for (const [a, nm] of Object.entries(G.gear.aliases || {})){
+    const n = nz(base(nm)).replace(/의/g,'');
+    for (const it of items) for (const nm2 of [it.name, ...(it.aka || [])]){ const t = nz(base(nm2)).replace(/의/g,''); if (t.includes(n)) add(0, a, it.code); }
+  }
+  for (const it of items){
+    const chs = SLOTCH[CAT_KO[it.cat]] || [];
+    const mk = (st0, t) => { const st = nz(st0); if (!st) return;
+      for (const c of chs){ add(t, st.slice(0,2)+c, it.code); add(t, st[0]+st[st.length-1]+c, it.code); add(t, st+c, it.code);
+        if (st.length >= 3) add(t, st.slice(0,3)+c, it.code); } };
+    for (const nm2 of [it.name, ...(it.aka || [])]) mk(base(nm2).replace(SLOTWORD,'').replace(/의$/,'').trim(), 1);
+    if (it.merc) mk(it.merc, 2);
+  }
+}
+function gearMatches(q){
+  const nq = nz(q); if (!nq) return null;
+  if (!ALIAS) buildAliases();
+  const hit = new Set();
+  for (const M of ALIAS) if (M.has(nq)){ M.get(nq).forEach(c => hit.add(c)); break; }
+  const cho = isCho(nq);
+  for (const it of G.gear.items){
+    const names = [it.name, ...(it.aka || [])];
+    if (cho ? names.some(n => chosung(nz(n)).includes(nq)) || chosung(nz(it.merc)).includes(nq)
+            : names.some(n => nz(n).includes(nq)) || nz(it.merc).includes(nq) || String(it.code).includes(nq)) hit.add(it.code);
+  }
+  return hit;
+}
+const PK = { key:null, tab:'gear', shown:0 };
+const PAGE = 240;
+function openPicker(key){
+  PK.key = key; PK.shown = 0;
+  const isDeco = key.startsWith('deco:'), t = isDeco ? key.slice(5) : key;
+  PK.tab = !isDeco && COS_OK[t] && state.cos[t] && !state.wear[t] ? 'cos' : 'gear';
+  $('#pkTitle').textContent = isDeco ? `${DECO_KO[t]} 고르기` : `${SLOT_KO[t]} 고르기`;
+  $('#pkQ').value = '';
+  $('#pkQ').placeholder = isDeco ? '이름, 초성' : '이름·용병·단축어·초성 (예: 릴리모, 신비술사, ㅅㅂㅅㅅ)';
+  $('#pkShopWrap').hidden = !isDeco || t === 'gender';
+  $('#pkQ').parentElement.hidden = t === 'gender';
+  renderTabs(); renderPick();
+  $('#pick').showModal();
+  if (matchMedia('(pointer:fine)').matches && t !== 'gender') $('#pkQ').focus();
+}
+function renderTabs(){
+  const box = $('#pkTabs'); box.textContent = '';
+  const t = PK.key; if (t.startsWith('deco:') || !COS_OK[t]) { box.hidden = true; return; }
+  box.hidden = false;
+  for (const [v, nm] of [['gear','장비'], ['cos','코스튬']]){
+    const b = document.createElement('button'); b.className = 'tb'; b.setAttribute('role', 'tab');
+    b.textContent = nm + ((v === 'gear' ? state.wear[t] : state.cos[t]) ? ' ●' : '');
+    b.setAttribute('aria-pressed', PK.tab === v);
+    b.onclick = () => { PK.tab = v; PK.shown = 0; renderTabs(); renderPick(); };
+    box.append(b);
+  }
+}
+function pickList(){
+  const key = PK.key, q = $('#pkQ').value.trim(), nq = nz(q), cho = isCho(nq);
+  if (key.startsWith('deco:')){
+    const t = key.slice(5);
+    if (t === 'gender') return { small:true, list:[{ id:'m', name:'인간 남성', icon:'<span style="font-size:24px">♂</span>', on:state.gender === 'm' },
+                                                    { id:'w', name:'인간 여성', icon:'<span style="font-size:24px">♀</span>', on:state.gender === 'w' }] };
+    let lst = FD()?.[DECO_LIST[t]] || [];
+    if ($('#pkShop').checked) lst = lst.filter(x => x.active);
+    if (nq) lst = lst.filter(x => cho ? chosung(nz(x.name)).includes(nq) : nz(x.name).includes(nq) || String(x.code) === nq);
+    return { small:true, list:lst.map(x => ({ id:x.code, name:x.name, icon:decoIcon(t, x), on:curDeco()[t] == x.code, off:!x.active, sub:x.active ? '' : '미판매' })) };
+  }
+  if (PK.tab === 'cos'){
+    let lst = [];
+    for (const p of G.cos?.packs || []){ const it = p.items[key]; if (it) lst.push({ p, it }); }
+    if (nq) lst = lst.filter(({ p, it }) => { const s = nz(it.name + '|' + p.name); return cho ? chosung(s).includes(nq) : s.includes(nq) || String(it.code).includes(nq); });
+    return { list:lst.map(({ p, it }) => ({ id:p.id, name:it.name, sub:(cosHasModel(it) ? '' : '이펙트만 · ') + p.name,
+      icon: cosIcon(it) ? `<img alt="" loading="lazy" src="${cosIcon(it)}">` : '', on:state.cos[key] == p.id })) };
+  }
+  const hit = gearMatches(q);
+  let lst = G.gear.items.filter(it => it.cat === key && (!hit || hit.has(it.code)));
+  return { list:lst.map(it => ({ id:it.code, name:it.name, sub:it.merc || gradeOf(it),
+    icon: iconSrc(it) ? `<img alt="" loading="lazy" src="${iconSrc(it)}">` : '', on:state.wear[key]?.code === it.code })) };
+}
+function renderPick(more){
+  const ul = $('#pkGrid'), { list, small } = pickList();
+  ul.classList.toggle('small', !!small);
+  if (!more){ ul.textContent = ''; PK.shown = 0; ul.scrollTop = 0; }
+  ul.querySelector('.more-li')?.remove();
+  const frag = document.createDocumentFragment();
+  for (const x of list.slice(PK.shown, PK.shown + PAGE)){
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.setAttribute('role', 'option'); b.setAttribute('aria-selected', !!x.on);
+    if (x.off) b.classList.add('off');
+    b.innerHTML = `<span class="ic">${x.icon || ''}</span><span class="tx"><b></b>${x.sub ? '<small></small>' : ''}</span>`;
+    b.querySelector('b').textContent = x.name; if (x.sub) b.querySelector('small').textContent = x.sub;
+    b.title = x.name;
+    b.onclick = () => choose(x.id);
+    li.append(b); frag.append(li);
+  }
+  PK.shown += Math.min(PAGE, Math.max(0, list.length - PK.shown));
+  if (PK.shown < list.length){
+    const li = document.createElement('li'); li.className = 'more-li';
+    const b = document.createElement('button'); b.className = 'more'; b.textContent = `더 보기 (${list.length - PK.shown}개 남음)`;
+    b.onclick = () => renderPick(true); li.append(b); frag.append(li);
+  }
+  ul.append(frag);
+  $('#pkCount').textContent = list.length ? `${list.length}개` : '검색 결과가 없어요';
+  const isDeco = PK.key.startsWith('deco:');
+  $('#pkNone').hidden = isDeco;
+  $('#pkNone').textContent = PK.tab === 'cos' ? '코스튬 벗기' : '장비 벗기';
+}
+function choose(id){
+  const key = PK.key;
+  if (key.startsWith('deco:')){
+    const t = key.slice(5);
+    if (t === 'gender'){
+      if (state.gender !== id){
+        const keep = { hairColor:curDeco().hairColor, skin:curDeco().skin };
+        state.gender = id;
+        for (const [k, v] of Object.entries(keep)) if (v != null && itemOf(k, v)) curDeco()[k] = v;
+        fixDeco(); uvCache.clear();
+        if (state.skinKey) renderSkin();
+      }
+    } else curDeco()[t] = id;
+  } else if (PK.tab === 'cos') state.cos[key] = id;
+  else {
+    state.wear[key] = { code:id, v:0 };
+    if (state.skinKey === key){ state.pin = state.sel = state.hover = state.isleHover = null; renderSkin(); }
+  }
+  $('#pick').close();
+  save(); renderAll(); rebuild();
+}
+$('#pkNone').onclick = () => {
+  const k = PK.key;
+  if (PK.tab === 'cos') delete state.cos[k];
+  else { delete state.wear[k]; if (state.skinKey === k) openSkin(null); }
+  $('#pick').close(); save(); renderAll(); rebuild();
+};
+$('#pkClose').onclick = () => $('#pick').close();
+$('#pick').addEventListener('click', e => { if (e.target === $('#pick')) $('#pick').close(); });
+$('#pkQ').addEventListener('input', () => renderPick());
+$('#pkShop').addEventListener('change', () => renderPick());
+$('#undress').onclick = () => { state.wear = {}; state.cos = {}; openSkin(null); save(); renderAll(); rebuild(); };
+$('#resetDeco').onclick = () => { const F = FD(); if (!F) return; state.deco[state.gender] = { ...(F.default || {}) }; fixDeco(); save(); renderAll(); rebuild(); };
+
+/* ───────── 스킨 패널 (장비 스킨 제작 페이지와 같은 기능) ───────── */
+const skinGear = () => state.skinKey ? wornGear(state.skinKey) : null;
+function openSkin(k){
+  state.skinKey = k; state.hover = state.pin = state.sel = state.isleHover = null;
+  $('#app').classList.toggle('skin-open', !!k); $('#skinPanel').hidden = !k;
+  renderGear();
+  if (k) renderSkin(); else applyHighlight();
+  requestAnimationFrame(resize);
+}
+$('#skClose').onclick = () => openSkin(null);
+function renderSkin(){
+  const it = skinGear(); if (!it){ openSkin(null); return; }
+  $('#skIcon').src = iconSrc(it) || ''; $('#skIcon').hidden = !iconSrc(it);
+  $('#skName').textContent = it.name;
+  $('#skSub').textContent = [SLOT_KO[state.skinKey], it.merc || gradeOf(it), it.female ? (state.gender === 'w' ? '여성용' : '남성용') : ''].filter(Boolean).join(' · ');
+  const c = state.cos[state.skinKey] ? wornCos(state.skinKey) : null;
+  $('#skNote').hidden = !(c && cosHasModel(c));
+  if (c) $('#skNote').textContent = `지금 코스튬(${c.name})이 이 장비의 겉모습을 덮고 있어요. 스킨을 3D에서 보려면 코스튬을 벗기세요.`;
+  // 모양 고르기
+  const vbox = $('#variants'); vbox.textContent = '';
+  const vs = cur(it).variants;
+  if (vs.length > 1) vs.forEach((v, i) => { const b = document.createElement('button'); b.className = 'tb';
+    b.textContent = `모양 ${i + 1}`; b.title = partsOf(v).map(p => p.mesh).join(', '); b.setAttribute('aria-pressed', i === (state.wear[state.skinKey].v || 0));
+    b.onclick = () => { state.wear[state.skinKey].v = i; save(); renderSkin(); rebuild(); }; vbox.append(b); });
+  renderSlots();
+}
+const hlTargetSlot = () => state.skinKey;
+function hlTarget(){
+  if (!state.skinKey) return null;
+  if (state.isleHover) return { ...state.isleHover, kind:'hover' };
+  if (state.sel && (state.hover == null || state.hover === state.sel.tex)) return { ...state.sel, kind:'sel' };
+  const tex = state.hover ?? state.pin;
+  return tex ? { tex, picks:null, kind: state.hover ? 'slot' : 'pin' } : null;
+}
+const overlays = [], subGeoCache = new Map();
+function subGeometry(geo, ids){
+  const key = geo.uuid + ':' + [...ids].sort((a, b) => a - b).join(',');
+  if (subGeoCache.has(key)) return subGeoCache.get(key);
+  const isl = islandsByGeo.get(geo.uuid), ix = geo.index, out = [];
+  for (const id of ids) for (const t of isl[id].tris) out.push(ix.getX(t), ix.getX(t + 1), ix.getX(t + 2));
+  const g = new THREE.BufferGeometry();
+  for (const [k, a] of Object.entries(geo.attributes)) g.setAttribute(k, a);
+  g.setIndex(out); subGeoCache.set(key, g); return g;
+}
+function applyHighlight(){
+  const T = hlTarget(), on = !!T && state.hl !== 'off', slot = hlTargetSlot();
+  for (const m of hlMats) m.emissive.setRGB(0, 0, 0);
+  hlMats.length = 0;
+  for (const ov of overlays){ ov.removeFromParent(); ov.material.dispose(); }
+  overlays.length = 0;
+  let found = 0;
+  root.traverse(o => {
+    if (!o.isMesh || o.userData.outline || o.userData.overlay || o.userData.extra || o.userData.particle) return;
+    const m = o.material;
+    if (m.userData.hlSave){ Object.assign(m, m.userData.hlSave); delete m.userData.hlSave; m.needsUpdate = true; }
+    delete m.userData.dim; if (m.userData.glow) m.opacity = 1;
+    const same = on && o.userData.slot === slot && o.userData.tex === T.tex;
+    const whole = same && !T.picks;
+    const ids = same && T.picks ? T.picks.get(o.geometry.uuid) : null, part = !!ids?.size;
+    if (whole || part) found++;
+    const solo = on && state.hl === 'solo', dim = on && !whole && state.hl === 'ghost';
+    o.visible = solo ? (whole || part) : (whole || part || !o.userData.fx || state.fx);
+    for (const c of o.children) if (c.userData.outline) c.visible = state.outline && !dim && !(solo && part);
+    if (part){
+      const om = m.clone(); om.polygonOffset = true; om.polygonOffsetFactor = -1; om.polygonOffsetUnits = -4;
+      om.wireframe = m.wireframe;
+      const ov = new THREE.Mesh(subGeometry(o.geometry, ids), om); ov.userData.overlay = true;
+      o.add(ov); overlays.push(ov);
+      if (state.hl === 'ghost' && om.emissive) hlMats.push(om);
+    }
+    if (part && solo){ m.userData.hlSave = { visible:m.visible }; m.visible = false; m.needsUpdate = true; }
+    else if (dim){
+      if (m.userData.glow) m.userData.dim = 0.12;
+      else { m.userData.hlSave = { transparent:m.transparent, opacity:m.opacity, depthWrite:m.depthWrite };
+             m.transparent = true; m.opacity = 0.13; m.depthWrite = false; m.needsUpdate = true; }
+    }
+    if (whole && state.hl === 'ghost' && m.emissive) hlMats.push(m);
+  });
+  // 파티클 이펙트도 흐리게 할 때 같이 숨김
+  root.traverse(o => { if (o.userData.fxRoot) o.visible = state.fx && !(on && state.hl === 'solo'); });
+  const tag = $('#hlTag');
+  tag.hidden = !on;
+  if (on){
+    const it = skinGear(), s = it && cur(it).slots.find(x => x.tex === T.tex), n = T.picks ? [...T.picks.values()].reduce((a, v) => a + v.size, 0) : 0;
+    tag.classList.toggle('none', !found);
+    tag.querySelector('span').textContent = !found ? `${slotLabel(s)} · 지금 모습에는 안 보여요`
+      : T.kind === 'hover' ? `${slotLabel(s)} · 가리킨 조각`
+      : T.kind === 'sel' ? `${slotLabel(s)} · 고른 조각${n > 1 ? ` ${n}개` : ''}`
+      : `${slotLabel(s)} 전체 위치${T.kind === 'pin' ? ' · 고정' : ''}`;
+  }
+  for (const el of $('#slots').querySelectorAll('.slot')){
+    const t = el.dataset.tex;
+    el.classList.toggle('hl', on && t === T.tex);
+    el.classList.toggle('pinned', (state.pin === t || state.sel?.tex === t) && state.hl !== 'off');
+    el.querySelector('.loc').setAttribute('aria-pressed', state.pin === t);
+    el._uv?.();
+  }
+}
+function slotLabel(s){ if (!s) return '이 스킨'; const it = skinGear(); const slots = it ? cur(it).slots : []; return `스킨 ${s.no || (slots.indexOf(s) + 1)}`; }
+function renderHlMode(){
+  for (const b of $('#hlMode').children) b.setAttribute('aria-pressed', b.dataset.m === state.hl);
+  $('#slots').dataset.hl = state.hl;
+  $('#hlTip').innerHTML = state.hl === 'off'
+    ? '3D 위치 표시가 꺼져 있어요. 텍스처 위 도형을 누르면 텍스처에만 표시돼요.'
+    : '<b>텍스처 위 도형</b>을 누르면 3D에서 <b>그 조각만</b> 보여요. Shift·Ctrl+클릭으로 여러 개, 빈 곳을 누르면 해제. 스킨 칸에 마우스를 올리면 그 텍스처 전체 위치를 보여 줘요.';
+}
+for (const b of $('#hlMode').children) b.onclick = () => { state.hl = b.dataset.m; savePref('gd.hl', state.hl); renderHlMode(); applyHighlight(); };
+
+/* UV 데이터 · 조각(섬) 나누기 */
+const UV_COLORS = [['#e0245e','분홍'], ['#ffd400','노랑'], ['#00c2d1','청록'], ['#ffffff','흰색'], ['#111111','검정']];
+const uvCache = new Map(), islandsByGeo = new Map();
+async function uvMeshes(s){
+  const it = skinGear(); if (!it) return [];
+  const key = `${it.code}|${state.gender}|${s.tex}`;
+  if (!uvCache.has(key)) uvCache.set(key, (async () => {
+    const out = [], seen = new Set();
+    for (const v of cur(it).variants) for (const p of partsOf(v)){
+      const g = (await loadGLB(DIR.gear, p.file)).scene; const meshes = []; g.traverse(o => o.isMesh && meshes.push(o));
+      for (const o of meshes){
+        const idx = parseInt((o.material.name || 'm0').slice(1)) || 0;
+        if (p.materials[idx]?.tex !== s.tex) continue;
+        const geo = o.geometry, uv = geo.attributes.uv, ix = geo.index;
+        if (!uv || !ix || seen.has(geo.uuid)) continue;
+        seen.add(geo.uuid);
+        if (!islandsByGeo.has(geo.uuid)) islandsByGeo.set(geo.uuid, computeIslands(geo));
+        out.push({ geo, uv, ix, islands: islandsByGeo.get(geo.uuid) });
+      }
+    }
+    return out;
+  })());
+  return uvCache.get(key);
+}
+function computeIslands(geo){
+  const ix = geo.index, uv = geo.attributes.uv, pos = geo.attributes.position;
+  const weld = new Map(), vid = new Int32Array(uv.count);
+  for (let v = 0; v < uv.count; v++){
+    const k = `${Math.round(pos.getX(v)*1e3)},${Math.round(pos.getY(v)*1e3)},${Math.round(pos.getZ(v)*1e3)},${Math.round(uv.getX(v)*1e4)},${Math.round(uv.getY(v)*1e4)}`;
+    let id = weld.get(k); if (id === undefined){ id = weld.size; weld.set(k, id); } vid[v] = id;
+  }
+  const par = new Int32Array(weld.size).map((_, i) => i);
+  const find = a => { while (par[a] !== a){ par[a] = par[par[a]]; a = par[a]; } return a; };
+  const unite = (a, b) => { a = find(a); b = find(b); if (a !== b) par[a] = b; };
+  for (let t = 0; t < ix.count; t += 3){ const a = vid[ix.getX(t)]; unite(a, vid[ix.getX(t+1)]); unite(a, vid[ix.getX(t+2)]); }
+  const groups = new Map();
+  for (let t = 0; t < ix.count; t += 3){
+    const r = find(vid[ix.getX(t)]);
+    let g = groups.get(r); if (!g){ g = { tris:[], bbox:[Infinity, Infinity, -Infinity, -Infinity] }; groups.set(r, g); }
+    g.tris.push(t);
+    for (let k = 0; k < 3; k++){ const n = ix.getX(t + k), u = uv.getX(n), v = uv.getY(n);
+      const b = g.bbox; if (u < b[0]) b[0] = u; if (v < b[1]) b[1] = v; if (u > b[2]) b[2] = u; if (v > b[3]) b[3] = v; }
+  }
+  return [...groups.values()];
+}
+function pickAt(list, u, v){
+  const picks = new Map();
+  const inTri = (e, t, x, y) => {
+    const a = e.ix.getX(t), b = e.ix.getX(t+1), c = e.ix.getX(t+2);
+    const ax = e.uv.getX(a), ay = e.uv.getY(a), bx = e.uv.getX(b), by = e.uv.getY(b), cx = e.uv.getX(c), cy = e.uv.getY(c);
+    const d1 = (x-bx)*(ay-by) - (ax-bx)*(y-by), d2 = (x-cx)*(by-cy) - (bx-cx)*(y-cy), d3 = (x-ax)*(cy-ay) - (cx-ax)*(y-ay);
+    return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+  };
+  for (const [ou, ov] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){
+    const x = u + ou, y = v + ov;
+    for (const e of list) e.islands.forEach((isl, id) => {
+      const b = isl.bbox; if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) return;
+      for (const t of isl.tris) if (inTri(e, t, x, y)){
+        if (!picks.has(e.geo.uuid)) picks.set(e.geo.uuid, new Set());
+        picks.get(e.geo.uuid).add(id); break;
+      }
+    });
+    if (picks.size) break;
+  }
+  return picks.size ? picks : null;
+}
+const sig = p => p ? [...p].map(([g, s]) => g + ':' + [...s].sort((a, b) => a - b).join('.')).join('|') : '';
+function strokeUV(ctx, list, W, H){
+  ctx.beginPath();
+  for (const { uv, ix } of list)
+    for (let i = 0; i < ix.count; i += 3)
+      for (let k = 0; k <= 3; k++){
+        const n = ix.getX(i + (k % 3)), x = uv.getX(n) * W, y = uv.getY(n) * H;
+        k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+  ctx.stroke();
+}
+function pathIslands(ctx, list, picks, W, H){
+  ctx.beginPath();
+  for (const e of list){
+    const ids = picks.get(e.geo.uuid); if (!ids) continue;
+    for (const id of ids) for (const t of e.islands[id].tris)
+      for (let k = 0; k < 3; k++){
+        const n = e.ix.getX(t + k), x = e.uv.getX(n) * W, y = e.uv.getY(n) * H;
+        k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        if (k === 2) ctx.closePath();
+      }
+  }
+}
+async function drawUvOverlay(s, cv){
+  const hov = state.isleHover?.tex === s.tex ? state.isleHover.picks : null;
+  const sel = state.sel?.tex === s.tex ? state.sel.picks : null;
+  const box = cv.parentElement.getBoundingClientRect().width || 300;
+  const px = Math.round(box * Math.min(devicePixelRatio || 1, 2));
+  const key = [state.uv, state.uvColor, px, sig(hov), sig(sel), state.gender].join('#');
+  if (cv._key === key) return; cv._key = key;
+  if (!state.uv && !hov && !sel){ cv.hidden = true; return; }
+  const list = await uvMeshes(s);
+  if (cv._key !== key) return;
+  const k = px / Math.max(s.w, s.h), W = Math.round(s.w * k), H = Math.round(s.h * k);
+  cv.width = W; cv.height = H; cv.hidden = false;
+  const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, W, H);
+  ctx.lineJoin = 'round';
+  const lw = Math.max(1, px / 320);
+  if (sel){
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'destination-out'; pathIslands(ctx, list, sel, W, H); ctx.fill(); ctx.stroke();
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  if (state.uv){
+    ctx.strokeStyle = state.uvColor === '#111111' ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.45)';
+    ctx.lineWidth = lw + 1.2; strokeUV(ctx, list, W, H);
+    ctx.strokeStyle = state.uvColor; ctx.lineWidth = lw; strokeUV(ctx, list, W, H);
+  }
+  if (sel){ pathIslands(ctx, list, sel, W, H); ctx.strokeStyle = '#ffc400'; ctx.lineWidth = lw * 2.2; ctx.stroke(); }
+  if (hov){
+    pathIslands(ctx, list, hov, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = lw * 2.6; ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = lw * 1.4; ctx.stroke();
+  }
+}
+function redrawUv(){ for (const el of $('#slots').querySelectorAll('.slot')) el._uv?.(); }
+function renderUvTools(){
+  $('#uvOn').setAttribute('aria-pressed', state.uv);
+  const box = $('#uvColors'); box.setAttribute('aria-disabled', !state.uv);
+  for (const b of box.children) b.setAttribute('aria-pressed', b.dataset.c === state.uvColor);
+}
+for (const [c, nm] of UV_COLORS){
+  const b = document.createElement('button'); b.dataset.c = c; b.style.background = c; b.title = `UV 선 ${nm}`; b.setAttribute('aria-label', `UV 선 ${nm}`);
+  b.onclick = () => { state.uvColor = c; savePref('gd.uvc', c); renderUvTools(); redrawUv(); };
+  $('#uvColors').append(b);
+}
+$('#uvOn').onclick = () => { state.uv = !state.uv; savePref('gd.uv', state.uv ? '1' : '0'); renderUvTools(); redrawUv(); };
+const slotRO = new ResizeObserver(es => { for (const e of es) e.target.closest('.slot')?._uv?.(); });
+function bindIslandPick(s, drop){
+  let list = null; uvMeshes(s).then(l => list = l);
+  const at = e => {
+    if (!list) return null;
+    const r = drop.getBoundingClientRect(), k = Math.min(r.width / s.w, r.height / s.h);
+    const u = (e.clientX - r.left - (r.width - s.w * k) / 2) / (s.w * k), v = (e.clientY - r.top - (r.height - s.h * k) / 2) / (s.h * k);
+    return (u < 0 || u > 1 || v < 0 || v > 1) ? null : pickAt(list, u, v);
+  };
+  let raf = 0, lastE = null;
+  drop.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    lastE = e; if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0;
+      const p = at(lastE); drop.style.cursor = p ? 'pointer' : 'default';
+      const next = p ? { tex:s.tex, picks:p } : null;
+      if (sig(next?.picks) !== sig(state.isleHover?.picks)){ state.isleHover = next; applyHighlight(); }
+    });
+  });
+  drop.addEventListener('pointerleave', () => { if (state.isleHover){ state.isleHover = null; applyHighlight(); } });
+  drop.addEventListener('click', e => {
+    const p = at(e), multi = e.shiftKey || e.ctrlKey || e.metaKey;
+    const curSel = state.sel?.tex === s.tex ? state.sel.picks : null;
+    let next;
+    if (!p) next = multi ? curSel : null;
+    else if (multi && curSel){
+      next = new Map([...curSel].map(([g, ids]) => [g, new Set(ids)]));
+      for (const [g, ids] of p){ const set = next.get(g) || new Set(); for (const i of ids) set.has(i) ? set.delete(i) : set.add(i); set.size ? next.set(g, set) : next.delete(g); }
+      if (!next.size) next = null;
+    } else next = sig(p) === sig(curSel) ? null : p;
+    state.sel = next ? { tex:s.tex, picks:next } : (state.sel?.tex === s.tex ? null : state.sel);
+    if (next) state.pin = null;
+    state.isleHover = null; applyHighlight();
+  });
+}
+function renderSlots(){
+  const box = $('#slots'); box.textContent = ''; slotRO.disconnect();
+  const it = skinGear(); const slots = it ? cur(it).slots : [];
+  if (!slots.length){ box.innerHTML = '<div class="empty">이 장비는 바꿀 수 있는 텍스처가 없어요.</div>'; return; }
+  for (const s of slots){
+    const el = $('#slotTpl').content.firstElementChild.cloneNode(true);
+    el.dataset.tex = s.tex;
+    const img = el.querySelector('img'), file = el.querySelector('input'), drop = el.querySelector('.drop');
+    const uvc = document.createElement('canvas'); uvc.className = 'uv'; uvc.hidden = true; img.after(uvc);
+    el._uv = () => drawUvOverlay(s, uvc);
+    slotRO.observe(drop); bindIslandPick(s, drop);
+    const err = el.querySelector('.err'), mine = () => state.custom[s.tex];
+    const refresh = () => {
+      img.src = mine()?.url || DIR.gear + s.file;
+      const st = el.querySelector('.state');
+      st.textContent = mine() ? '내 스킨 적용 중' : '원본'; st.classList.toggle('mine', !!mine());
+      el.querySelector('.reset').hidden = !mine();
+    };
+    const no = s.no || (slots.indexOf(s) + 1);
+    const sub = s.fx ? '이펙트' : s.role === 'hand' ? '손' : s.role === 'body' ? '몸' : '본체';
+    el.querySelector('.sname').innerHTML = `스킨 ${no}<small>${sub}</small>`;
+    el.querySelector('.fxnote').hidden = !s.fx;
+    el.querySelector('.size').textContent = `${s.w} × ${s.h} px`;
+    el.querySelector('.fname').textContent = s.tex.replace(/\.\w+$/, '') + (s.alpha ? ' · 투명 영역 있음' : '');
+    const showErr = m => { err.hidden = !m; err.querySelector('span').textContent = m || ''; };
+    const handle = async f => {
+      showErr('');
+      if (!f) return;
+      if (!/\.(jpe?g)$/i.test(f.name) && f.type !== 'image/jpeg'){ showErr(`JPG 파일만 올릴 수 있어요. (올린 파일: ${f.name})`); return; }
+      let bmp; try { bmp = await createImageBitmap(f); } catch { showErr('이미지를 읽지 못했어요. 다른 JPG로 다시 올려 주세요.'); return; }
+      if (bmp.width !== s.w || bmp.height !== s.h){
+        showErr(`크기가 맞지 않아요. 이 장비는 ${s.w}×${s.h}px 이어야 하는데, 올린 이미지는 ${bmp.width}×${bmp.height}px 이에요. 크기를 맞춰서 다시 올려 주세요.`);
+        return;
+      }
+      await applySkin(s, bmp); refresh(); renderGear();
+    };
+    file.onchange = () => { handle(file.files[0]); file.value = ''; };
+    el.querySelector('.up').onclick = () => file.click();
+    for (const ev of ['dragenter','dragover']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('dragging'); });
+    for (const ev of ['dragleave','drop']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('dragging'); });
+    drop.addEventListener('drop', e => handle(e.dataTransfer.files[0]));
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse'){ state.hover = s.tex; applyHighlight(); } });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && state.hover === s.tex){ state.hover = null; applyHighlight(); } });
+    const pin = () => { if (state.hl === 'off') return; state.pin = state.pin === s.tex ? null : s.tex; if (state.pin) state.sel = null; applyHighlight(); };
+    el.querySelector('.loc').onclick = e => { e.stopPropagation(); pin(); };
+    el.querySelector('.slot-title').onclick = pin;
+    el.querySelector('.dlTex').onclick = () => download(DIR.gear + s.file, `${s.tex.replace(/\.\w+$/, '')}_원본.png`);
+    el.querySelector('.dlUv').onclick = () => uvGuide(s, false);
+    el.querySelector('.dlLine').onclick = () => uvGuide(s, true);
+    el.querySelector('.reset').onclick = () => { const c = mine(); if (c){ URL.revokeObjectURL(c.url); delete state.custom[s.tex]; }
+      const u = texUsers.get(s.tex); if (u) for (const m of u.mats){ m.map = u.orig; m.needsUpdate = true; } refresh(); showErr(''); renderGear(); };
+    refresh(); box.append(el);
+  }
+  applyHighlight();
+}
+// 올린 JPG를 모델에 입히기 (원본에 투명 영역이 있으면 그 모양은 그대로 유지)
+async function applySkin(s, bmp){
+  const cv = document.createElement('canvas'); cv.width = s.w; cv.height = s.h;
+  const ctx = cv.getContext('2d'); ctx.drawImage(bmp, 0, 0);
+  if (s.alpha){
+    const o = await loadImage(DIR.gear + s.file);
+    const oc = document.createElement('canvas'); oc.width = s.w; oc.height = s.h;
+    const octx = oc.getContext('2d'); octx.drawImage(o, 0, 0);
+    const a = octx.getImageData(0,0,s.w,s.h).data, d = ctx.getImageData(0,0,s.w,s.h);
+    for (let i = 3; i < a.length; i += 4) d.data[i] = a[i];
+    ctx.putImageData(d, 0, 0);
+  }
+  const old = state.custom[s.tex]; if (old) URL.revokeObjectURL(old.url);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  const tex = prepTex(new THREE.CanvasTexture(cv));
+  state.custom[s.tex] = { url: URL.createObjectURL(blob), texture: tex };
+  const u = texUsers.get(s.tex); if (u) for (const m of u.mats){ m.map = tex; m.needsUpdate = true; }
+}
+async function uvGuide(s, lineOnly){
+  const cv = document.createElement('canvas'); cv.width = s.w; cv.height = s.h;
+  const ctx = cv.getContext('2d');
+  if (!lineOnly){
+    ctx.fillStyle = '#fff'; ctx.fillRect(0,0,s.w,s.h);
+    ctx.globalAlpha = 0.45; ctx.drawImage(await loadImage(DIR.gear + s.file), 0, 0); ctx.globalAlpha = 1;
+  }
+  const c = state.uvColor;
+  ctx.strokeStyle = (!lineOnly && c === '#ffffff') ? '#e0245e' : c;
+  ctx.lineWidth = Math.max(1, s.w / 512); ctx.lineJoin = 'round';
+  strokeUV(ctx, await uvMeshes(s), s.w, s.h);
+  download(cv.toDataURL('image/png'), `${s.tex.replace(/\.\w+$/, '')}_${lineOnly ? 'UV선' : 'UV가이드'}.png`);
+}
+
+/* ───────── 툴바 ───────── */
+function toggle(id, key, fn){ $(id).onclick = e => { state[key] = !state[key]; e.currentTarget.setAttribute('aria-pressed', state[key]); fn(state[key]); }; }
+toggle('#tSpin', 'spin', v => controls.autoRotate = v);
+toggle('#tOutline', 'outline', () => { root.traverse(o => { if (o.userData.outline) o.visible = state.outline; }); applyHighlight(); });
+toggle('#tFx', 'fx', () => { root.traverse(o => { if (o.userData.fx && !o.userData.particle) o.visible = state.fx; }); applyHighlight(); });
+toggle('#tNight', 'night', v => { stage.classList.toggle('night', v); syncBg(); });
+$('#tFront').onclick = () => look(1);
+$('#tBack').onclick = () => look(-1);
+$('#tReset').onclick = () => frame(true, true);
+$('#tShot').onclick = () => download(renderer.domElement.toDataURL('image/png'), '캐릭터_꾸미기.png');
+
+/* ───────── 시작 ───────── */
+async function getJSON(u){ const r = await fetch(u, { cache:'no-cache' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
+async function init(){
+  if (location.protocol === 'file:'){ msg('파일을 더블클릭해서 열면 데이터를 못 불러와요.<br>GitHub Pages 주소로 열어 주세요.'); return; }
+  msg('데이터를 불러오는 중… (장비 데이터가 커서 처음엔 조금 걸려요)');
+  const [gear, cos, face] = await Promise.all([
+    getJSON(DIR.gear + 'items.json').catch(e => { console.error(e); return null; }),
+    getJSON(DIR.cos + 'costumes.json').catch(e => { console.error(e); return null; }),
+    getJSON(DIR.face + 'face.json').catch(e => { console.error(e); return null; })]);
+  if (!gear || !face){ msg('데이터를 불러오지 못했어요.<br><small>geardesign_data · face_data 폴더가 같이 올라갔는지 확인해 주세요.</small>'); return; }
+  G.gear = gear; G.cos = cos; G.face = face;
+  for (const it of gear.items) gearById.set(it.code, it);
+  for (const p of cos?.packs || []) packById.set(p.id, p);
+  for (const g of ['m','w']) state.deco[g] = { ...(face[g]?.default || {}) };
+  restore(); fixDeco();
+  renderAll(); renderHlMode(); renderUvTools();
+  await rebuild();
+}
+init();
+</script>
+</body>
+</html>

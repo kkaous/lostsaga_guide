@@ -1,5 +1,5 @@
 [자세] custom_pose_02.ani 적용
-[체형] normal.skl → human_man.skl / human_woman.skl 적용 (자세 파일은 안 씀)
+[체형] normal.skl → human_man.skl / human_woman.skl 적용, 기본 자세
 아이템 정의 3107개 읽음 (751개 파일)
 [수치 사전] 아이콘 4418개, 용병 276명, 단축어 61개 읽음
 10001 고급 기사장검

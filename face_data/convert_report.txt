@@ -1,4 +1,5 @@
 [자세] custom_pose_01.ani 적용
+[체형] normal.skl → human_man.skl / human_woman.skl 적용, 기본 자세
   [같은 이름 메시 2개] human_face_1.msh → 최신 파일 ..\rs\resource\mesh\human_face_1.msh
   [같은 이름 메시 2개] human_face_2.msh → 최신 파일 ..\rs\resource\mesh\human_face_2.msh
   [같은 이름 메시 2개] human_face_3.msh → 최신 파일 ..\rs\resource\mesh\human_face_3.msh
@@ -123,68 +124,223 @@
   [같은 이름 메시 2개] human_face_123.msh → 최신 파일 ..\rs\resource\mesh\human_face_123.msh
   [같은 이름 메시 2개] human_face_124.msh → 최신 파일 ..\rs\resource\mesh\human_face_124.msh
   [같은 이름 메시 2개] hair_01.msh → 최신 파일 ..\rs\resource\mesh\hair_01.msh
+  [같은 이름 메시 2개] halfhair_01.msh → 최신 파일 ..\rs\resource\mesh\halfhair_01.msh
+  [같은 이름 메시 2개] bindhair_01.msh → 최신 파일 ..\rs\resource\mesh\bindhair_01.msh
   [같은 이름 메시 2개] hair_02.msh → 최신 파일 ..\rs\resource\mesh\hair_02.msh
+  [같은 이름 메시 2개] halfhair_02.msh → 최신 파일 ..\rs\resource\mesh\halfhair_02.msh
+  [같은 이름 메시 2개] bindhair_02.msh → 최신 파일 ..\rs\resource\mesh\bindhair_02.msh
   [같은 이름 메시 2개] hair_03.msh → 최신 파일 ..\rs\resource\mesh\hair_03.msh
+  [같은 이름 메시 2개] halfhair_03.msh → 최신 파일 ..\rs\resource\mesh\halfhair_03.msh
+  [같은 이름 메시 2개] bindhair_03.msh → 최신 파일 ..\rs\resource\mesh\bindhair_03.msh
   [같은 이름 메시 2개] hair_04.msh → 최신 파일 ..\rs\resource\mesh\hair_04.msh
+  [같은 이름 메시 2개] halfhair_04.msh → 최신 파일 ..\rs\resource\mesh\halfhair_04.msh
+  [같은 이름 메시 2개] bindhair_04.msh → 최신 파일 ..\rs\resource\mesh\bindhair_04.msh
   [같은 이름 메시 2개] hair_11.msh → 최신 파일 ..\rs\resource\mesh\hair_11.msh
+  [같은 이름 메시 2개] halfhair_11.msh → 최신 파일 ..\rs\resource\mesh\halfhair_11.msh
+  [같은 이름 메시 2개] bindhair_11.msh → 최신 파일 ..\rs\resource\mesh\bindhair_11.msh
   [같은 이름 메시 2개] hair_07.msh → 최신 파일 ..\rs\resource\mesh\hair_07.msh
+  [같은 이름 메시 2개] halfhair_07.msh → 최신 파일 ..\rs\resource\mesh\halfhair_07.msh
+  [같은 이름 메시 2개] bindhair_07.msh → 최신 파일 ..\rs\resource\mesh\bindhair_07.msh
   [같은 이름 메시 2개] hair_09.msh → 최신 파일 ..\rs\resource\mesh\hair_09.msh
+  [같은 이름 메시 2개] halfhair_09.msh → 최신 파일 ..\rs\resource\mesh\halfhair_09.msh
+  [같은 이름 메시 2개] bindhair_09.msh → 최신 파일 ..\rs\resource\mesh\bindhair_09.msh
   [같은 이름 메시 2개] hair_05.msh → 최신 파일 ..\rs\resource\mesh\hair_05.msh
+  [같은 이름 메시 2개] halfhair_05.msh → 최신 파일 ..\rs\resource\mesh\halfhair_05.msh
+  [같은 이름 메시 2개] bindhair_05.msh → 최신 파일 ..\rs\resource\mesh\bindhair_05.msh
   [같은 이름 메시 2개] hair_06.msh → 최신 파일 ..\rs\resource\mesh\hair_06.msh
+  [같은 이름 메시 2개] halfhair_06.msh → 최신 파일 ..\rs\resource\mesh\halfhair_06.msh
+  [같은 이름 메시 2개] bindhair_06.msh → 최신 파일 ..\rs\resource\mesh\bindhair_06.msh
   [같은 이름 메시 2개] hair_08.msh → 최신 파일 ..\rs\resource\mesh\hair_08.msh
+  [같은 이름 메시 2개] halfhair_08.msh → 최신 파일 ..\rs\resource\mesh\halfhair_08.msh
+  [같은 이름 메시 2개] bindhair_08.msh → 최신 파일 ..\rs\resource\mesh\bindhair_08.msh
   [같은 이름 메시 2개] hair_10.msh → 최신 파일 ..\rs\resource\mesh\hair_10.msh
+  [같은 이름 메시 2개] halfhair_10.msh → 최신 파일 ..\rs\resource\mesh\halfhair_10.msh
+  [같은 이름 메시 2개] bindhair_10.msh → 최신 파일 ..\rs\resource\mesh\bindhair_10.msh
   [같은 이름 메시 2개] hair_12.msh → 최신 파일 ..\rs\resource\mesh\hair_12.msh
+  [같은 이름 메시 2개] halfhair_12.msh → 최신 파일 ..\rs\resource\mesh\halfhair_12.msh
+  [같은 이름 메시 2개] bindhair_12.msh → 최신 파일 ..\rs\resource\mesh\bindhair_12.msh
   [같은 이름 메시 2개] hair_13.msh → 최신 파일 ..\rs\resource\mesh\hair_13.msh
+  [같은 이름 메시 2개] halfhair_13.msh → 최신 파일 ..\rs\resource\mesh\halfhair_13.msh
+  [같은 이름 메시 2개] bindhair_13.msh → 최신 파일 ..\rs\resource\mesh\bindhair_13.msh
   [같은 이름 메시 2개] hair_14.msh → 최신 파일 ..\rs\resource\mesh\hair_14.msh
+  [같은 이름 메시 2개] halfhair_14.msh → 최신 파일 ..\rs\resource\mesh\halfhair_14.msh
+  [같은 이름 메시 2개] bindhair_14.msh → 최신 파일 ..\rs\resource\mesh\bindhair_14.msh
   [같은 이름 메시 2개] hair_15.msh → 최신 파일 ..\rs\resource\mesh\hair_15.msh
+  [같은 이름 메시 2개] halfhair_15.msh → 최신 파일 ..\rs\resource\mesh\halfhair_15.msh
+  [같은 이름 메시 2개] bindhair_15.msh → 최신 파일 ..\rs\resource\mesh\bindhair_15.msh
   [같은 이름 메시 2개] hair_16.msh → 최신 파일 ..\rs\resource\mesh\hair_16.msh
+  [같은 이름 메시 2개] halfhair_16.msh → 최신 파일 ..\rs\resource\mesh\halfhair_16.msh
+  [같은 이름 메시 2개] bindhair_16.msh → 최신 파일 ..\rs\resource\mesh\bindhair_16.msh
   [같은 이름 메시 2개] hair_17.msh → 최신 파일 ..\rs\resource\mesh\hair_17.msh
+  [같은 이름 메시 2개] halfhair_17.msh → 최신 파일 ..\rs\resource\mesh\halfhair_17.msh
+  [같은 이름 메시 2개] bindhair_17.msh → 최신 파일 ..\rs\resource\mesh\bindhair_17.msh
   [같은 이름 메시 2개] hair_18.msh → 최신 파일 ..\rs\resource\mesh\hair_18.msh
+  [같은 이름 메시 2개] halfhair_18.msh → 최신 파일 ..\rs\resource\mesh\halfhair_18.msh
+  [같은 이름 메시 2개] bindhair_18.msh → 최신 파일 ..\rs\resource\mesh\bindhair_18.msh
   [같은 이름 메시 2개] hair_19.msh → 최신 파일 ..\rs\resource\mesh\hair_19.msh
+  [같은 이름 메시 2개] halfhair_19.msh → 최신 파일 ..\rs\resource\mesh\halfhair_19.msh
+  [같은 이름 메시 2개] bindhair_19.msh → 최신 파일 ..\rs\resource\mesh\bindhair_19.msh
   [같은 이름 메시 2개] hair_20.msh → 최신 파일 ..\rs\resource\mesh\hair_20.msh
+  [같은 이름 메시 2개] halfhair_20.msh → 최신 파일 ..\rs\resource\mesh\halfhair_20.msh
+  [같은 이름 메시 2개] bindhair_20.msh → 최신 파일 ..\rs\resource\mesh\bindhair_20.msh
   [같은 이름 메시 2개] hair_21.msh → 최신 파일 ..\rs\resource\mesh\hair_21.msh
+  [같은 이름 메시 2개] halfhair_21.msh → 최신 파일 ..\rs\resource\mesh\halfhair_21.msh
+  [같은 이름 메시 2개] bindhair_21.msh → 최신 파일 ..\rs\resource\mesh\bindhair_21.msh
   [같은 이름 메시 2개] hair_22.msh → 최신 파일 ..\rs\resource\mesh\hair_22.msh
+  [같은 이름 메시 2개] halfhair_22.msh → 최신 파일 ..\rs\resource\mesh\halfhair_22.msh
+  [같은 이름 메시 2개] bindhair_22.msh → 최신 파일 ..\rs\resource\mesh\bindhair_22.msh
   [같은 이름 메시 2개] hair_23.msh → 최신 파일 ..\rs\resource\mesh\hair_23.msh
+  [같은 이름 메시 2개] halfhair_23.msh → 최신 파일 ..\rs\resource\mesh\halfhair_23.msh
+  [같은 이름 메시 2개] bindhair_23.msh → 최신 파일 ..\rs\resource\mesh\bindhair_23.msh
   [같은 이름 메시 2개] hair_24.msh → 최신 파일 ..\rs\resource\mesh\hair_24.msh
+  [같은 이름 메시 2개] halfhair_24.msh → 최신 파일 ..\rs\resource\mesh\halfhair_24.msh
+  [같은 이름 메시 2개] bindhair_24.msh → 최신 파일 ..\rs\resource\mesh\bindhair_24.msh
   [같은 이름 메시 2개] hair_25.msh → 최신 파일 ..\rs\resource\mesh\hair_25.msh
+  [같은 이름 메시 2개] halfhair_25.msh → 최신 파일 ..\rs\resource\mesh\halfhair_25.msh
+  [같은 이름 메시 2개] bindhair_25.msh → 최신 파일 ..\rs\resource\mesh\bindhair_25.msh
   [같은 이름 메시 2개] hair_26.msh → 최신 파일 ..\rs\resource\mesh\hair_26.msh
+  [같은 이름 메시 2개] halfhair_26.msh → 최신 파일 ..\rs\resource\mesh\halfhair_26.msh
+  [같은 이름 메시 2개] bindhair_26.msh → 최신 파일 ..\rs\resource\mesh\bindhair_26.msh
   [같은 이름 메시 2개] hair_27.msh → 최신 파일 ..\rs\resource\mesh\hair_27.msh
+  [같은 이름 메시 2개] halfhair_27.msh → 최신 파일 ..\rs\resource\mesh\halfhair_27.msh
+  [같은 이름 메시 2개] bindhair_27.msh → 최신 파일 ..\rs\resource\mesh\bindhair_27.msh
   [같은 이름 메시 2개] hair_28.msh → 최신 파일 ..\rs\resource\mesh\hair_28.msh
+  [같은 이름 메시 2개] halfhair_28.msh → 최신 파일 ..\rs\resource\mesh\halfhair_28.msh
+  [같은 이름 메시 2개] bindhair_28.msh → 최신 파일 ..\rs\resource\mesh\bindhair_28.msh
   [같은 이름 메시 2개] hair_29.msh → 최신 파일 ..\rs\resource\mesh\hair_29.msh
+  [같은 이름 메시 2개] halfhair_29.msh → 최신 파일 ..\rs\resource\mesh\halfhair_29.msh
+  [같은 이름 메시 2개] bindhair_29.msh → 최신 파일 ..\rs\resource\mesh\bindhair_29.msh
   [같은 이름 메시 2개] hair_30.msh → 최신 파일 ..\rs\resource\mesh\hair_30.msh
+  [같은 이름 메시 2개] halfhair_30.msh → 최신 파일 ..\rs\resource\mesh\halfhair_30.msh
+  [같은 이름 메시 2개] bindhair_30.msh → 최신 파일 ..\rs\resource\mesh\bindhair_30.msh
   [같은 이름 메시 2개] hair_31.msh → 최신 파일 ..\rs\resource\mesh\hair_31.msh
+  [같은 이름 메시 2개] halfhair_31.msh → 최신 파일 ..\rs\resource\mesh\halfhair_31.msh
+  [같은 이름 메시 2개] bindhair_31.msh → 최신 파일 ..\rs\resource\mesh\bindhair_31.msh
   [같은 이름 메시 2개] hair_32.msh → 최신 파일 ..\rs\resource\mesh\hair_32.msh
+  [같은 이름 메시 2개] halfhair_32.msh → 최신 파일 ..\rs\resource\mesh\halfhair_32.msh
+  [같은 이름 메시 2개] bindhair_32.msh → 최신 파일 ..\rs\resource\mesh\bindhair_32.msh
   [같은 이름 메시 2개] hair_33.msh → 최신 파일 ..\rs\resource\mesh\hair_33.msh
+  [같은 이름 메시 2개] halfhair_33.msh → 최신 파일 ..\rs\resource\mesh\halfhair_33.msh
+  [같은 이름 메시 2개] bindhair_33.msh → 최신 파일 ..\rs\resource\mesh\bindhair_33.msh
   [같은 이름 메시 2개] hair_34.msh → 최신 파일 ..\rs\resource\mesh\hair_34.msh
+  [같은 이름 메시 2개] halfhair_34.msh → 최신 파일 ..\rs\resource\mesh\halfhair_34.msh
+  [같은 이름 메시 2개] bindhair_34.msh → 최신 파일 ..\rs\resource\mesh\bindhair_34.msh
   [같은 이름 메시 2개] hair_35.msh → 최신 파일 ..\rs\resource\mesh\hair_35.msh
+  [같은 이름 메시 2개] halfhair_35.msh → 최신 파일 ..\rs\resource\mesh\halfhair_35.msh
+  [같은 이름 메시 2개] bindhair_35.msh → 최신 파일 ..\rs\resource\mesh\bindhair_35.msh
   [같은 이름 메시 2개] hair_36.msh → 최신 파일 ..\rs\resource\mesh\hair_36.msh
+  [같은 이름 메시 2개] halfhair_36.msh → 최신 파일 ..\rs\resource\mesh\halfhair_36.msh
+  [같은 이름 메시 2개] bindhair_36.msh → 최신 파일 ..\rs\resource\mesh\bindhair_36.msh
   [같은 이름 메시 2개] hair_37.msh → 최신 파일 ..\rs\resource\mesh\hair_37.msh
+  [같은 이름 메시 2개] halfhair_37.msh → 최신 파일 ..\rs\resource\mesh\halfhair_37.msh
+  [같은 이름 메시 2개] bindhair_37.msh → 최신 파일 ..\rs\resource\mesh\bindhair_37.msh
   [같은 이름 메시 2개] hair_38.msh → 최신 파일 ..\rs\resource\mesh\hair_38.msh
+  [같은 이름 메시 2개] halfhair_38.msh → 최신 파일 ..\rs\resource\mesh\halfhair_38.msh
+  [같은 이름 메시 2개] bindhair_38.msh → 최신 파일 ..\rs\resource\mesh\bindhair_38.msh
   [같은 이름 메시 2개] hair_39.msh → 최신 파일 ..\rs\resource\mesh\hair_39.msh
+  [같은 이름 메시 2개] halfhair_39.msh → 최신 파일 ..\rs\resource\mesh\halfhair_39.msh
+  [같은 이름 메시 2개] bindhair_39.msh → 최신 파일 ..\rs\resource\mesh\bindhair_39.msh
   [같은 이름 메시 2개] hair_40.msh → 최신 파일 ..\rs\resource\mesh\hair_40.msh
+  [같은 이름 메시 2개] halfhair_40.msh → 최신 파일 ..\rs\resource\mesh\halfhair_40.msh
+  [같은 이름 메시 2개] bindhair_40.msh → 최신 파일 ..\rs\resource\mesh\bindhair_40.msh
   [같은 이름 메시 2개] hair_41.msh → 최신 파일 ..\rs\resource\mesh\hair_41.msh
+  [같은 이름 메시 2개] halfhair_41.msh → 최신 파일 ..\rs\resource\mesh\halfhair_41.msh
+  [같은 이름 메시 2개] bindhair_41.msh → 최신 파일 ..\rs\resource\mesh\bindhair_41.msh
   [같은 이름 메시 2개] hair_42.msh → 최신 파일 ..\rs\resource\mesh\hair_42.msh
+  [같은 이름 메시 2개] halfhair_42.msh → 최신 파일 ..\rs\resource\mesh\halfhair_42.msh
+  [같은 이름 메시 2개] bindhair_42.msh → 최신 파일 ..\rs\resource\mesh\bindhair_42.msh
   [같은 이름 메시 2개] hair_43.msh → 최신 파일 ..\rs\resource\mesh\hair_43.msh
+  [같은 이름 메시 2개] halfhair_43.msh → 최신 파일 ..\rs\resource\mesh\halfhair_43.msh
+  [같은 이름 메시 2개] bindhair_43.msh → 최신 파일 ..\rs\resource\mesh\bindhair_43.msh
   [같은 이름 메시 2개] hair_44.msh → 최신 파일 ..\rs\resource\mesh\hair_44.msh
+  [같은 이름 메시 2개] halfhair_44.msh → 최신 파일 ..\rs\resource\mesh\halfhair_44.msh
+  [같은 이름 메시 2개] bindhair_44.msh → 최신 파일 ..\rs\resource\mesh\bindhair_44.msh
   [같은 이름 메시 2개] hair_45.msh → 최신 파일 ..\rs\resource\mesh\hair_45.msh
+  [같은 이름 메시 2개] halfhair_45.msh → 최신 파일 ..\rs\resource\mesh\halfhair_45.msh
+  [같은 이름 메시 2개] bindhair_45.msh → 최신 파일 ..\rs\resource\mesh\bindhair_45.msh
   [같은 이름 메시 2개] hair_46.msh → 최신 파일 ..\rs\resource\mesh\hair_46.msh
+  [같은 이름 메시 2개] halfhair_46.msh → 최신 파일 ..\rs\resource\mesh\halfhair_46.msh
+  [같은 이름 메시 2개] bindhair_46.msh → 최신 파일 ..\rs\resource\mesh\bindhair_46.msh
   [같은 이름 메시 2개] hair_47.msh → 최신 파일 ..\rs\resource\mesh\hair_47.msh
+  [같은 이름 메시 2개] halfhair_47.msh → 최신 파일 ..\rs\resource\mesh\halfhair_47.msh
+  [같은 이름 메시 2개] bindhair_47.msh → 최신 파일 ..\rs\resource\mesh\bindhair_47.msh
   [같은 이름 메시 2개] hair_48.msh → 최신 파일 ..\rs\resource\mesh\hair_48.msh
+  [같은 이름 메시 2개] halfhair_48.msh → 최신 파일 ..\rs\resource\mesh\halfhair_48.msh
+  [같은 이름 메시 2개] bindhair_48.msh → 최신 파일 ..\rs\resource\mesh\bindhair_48.msh
   [같은 이름 메시 2개] hair_49.msh → 최신 파일 ..\rs\resource\mesh\hair_49.msh
+  [같은 이름 메시 2개] halfhair_49.msh → 최신 파일 ..\rs\resource\mesh\halfhair_49.msh
+  [같은 이름 메시 2개] bindhair_49.msh → 최신 파일 ..\rs\resource\mesh\bindhair_49.msh
   [같은 이름 메시 2개] hair_50.msh → 최신 파일 ..\rs\resource\mesh\hair_50.msh
+  [같은 이름 메시 2개] halfhair_50.msh → 최신 파일 ..\rs\resource\mesh\halfhair_50.msh
+  [같은 이름 메시 2개] bindhair_50.msh → 최신 파일 ..\rs\resource\mesh\bindhair_50.msh
   [같은 이름 메시 2개] hair_51.msh → 최신 파일 ..\rs\resource\mesh\hair_51.msh
+  [같은 이름 메시 2개] halfhair_51.msh → 최신 파일 ..\rs\resource\mesh\halfhair_51.msh
+  [같은 이름 메시 2개] bindhair_51.msh → 최신 파일 ..\rs\resource\mesh\bindhair_51.msh
   [같은 이름 메시 2개] hair_52.msh → 최신 파일 ..\rs\resource\mesh\hair_52.msh
+  [같은 이름 메시 2개] halfhair_52.msh → 최신 파일 ..\rs\resource\mesh\halfhair_52.msh
+  [같은 이름 메시 2개] bindhair_52.msh → 최신 파일 ..\rs\resource\mesh\bindhair_52.msh
   [같은 이름 메시 2개] hair_53.msh → 최신 파일 ..\rs\resource\mesh\hair_53.msh
+  [같은 이름 메시 2개] halfhair_53.msh → 최신 파일 ..\rs\resource\mesh\halfhair_53.msh
+  [같은 이름 메시 2개] bindhair_53.msh → 최신 파일 ..\rs\resource\mesh\bindhair_53.msh
   [같은 이름 메시 2개] hair_55.msh → 최신 파일 ..\rs\resource\mesh\hair_55.msh
+  [같은 이름 메시 2개] halfhair_55.msh → 최신 파일 ..\rs\resource\mesh\halfhair_55.msh
+  [같은 이름 메시 2개] bindhair_55.msh → 최신 파일 ..\rs\resource\mesh\bindhair_55.msh
   [같은 이름 메시 2개] hair_56.msh → 최신 파일 ..\rs\resource\mesh\hair_56.msh
+  [같은 이름 메시 2개] halfhair_56.msh → 최신 파일 ..\rs\resource\mesh\halfhair_56.msh
+  [같은 이름 메시 2개] bindhair_56.msh → 최신 파일 ..\rs\resource\mesh\bindhair_56.msh
   [같은 이름 메시 2개] hair_57.msh → 최신 파일 ..\rs\resource\mesh\hair_57.msh
+  [같은 이름 메시 2개] halfhair_57.msh → 최신 파일 ..\rs\resource\mesh\halfhair_57.msh
+  [같은 이름 메시 2개] bindhair_57.msh → 최신 파일 ..\rs\resource\mesh\bindhair_57.msh
   [같은 이름 메시 2개] hair_58.msh → 최신 파일 ..\rs\resource\mesh\hair_58.msh
+  [같은 이름 메시 2개] halfhair_58.msh → 최신 파일 ..\rs\resource\mesh\halfhair_58.msh
+  [같은 이름 메시 2개] bindhair_58.msh → 최신 파일 ..\rs\resource\mesh\bindhair_58.msh
   [같은 이름 메시 2개] hair_59.msh → 최신 파일 ..\rs\resource\mesh\hair_59.msh
+  [같은 이름 메시 2개] halfhair_59.msh → 최신 파일 ..\rs\resource\mesh\halfhair_59.msh
+  [같은 이름 메시 2개] bindhair_59.msh → 최신 파일 ..\rs\resource\mesh\bindhair_59.msh
   [같은 이름 메시 2개] hair_60.msh → 최신 파일 ..\rs\resource\mesh\hair_60.msh
+  [같은 이름 메시 2개] halfhair_60.msh → 최신 파일 ..\rs\resource\mesh\halfhair_60.msh
+  [같은 이름 메시 2개] bindhair_60.msh → 최신 파일 ..\rs\resource\mesh\bindhair_60.msh
   [같은 이름 메시 2개] hair_61.msh → 최신 파일 ..\rs\resource\mesh\hair_61.msh
+  [같은 이름 메시 2개] halfhair_61.msh → 최신 파일 ..\rs\resource\mesh\halfhair_61.msh
+  [같은 이름 메시 2개] bindhair_61.msh → 최신 파일 ..\rs\resource\mesh\bindhair_61.msh
   [같은 이름 메시 2개] hair_62.msh → 최신 파일 ..\rs\resource\mesh\hair_62.msh
+  [같은 이름 메시 2개] halfhair_62.msh → 최신 파일 ..\rs\resource\mesh\halfhair_62.msh
+  [같은 이름 메시 2개] bindhair_62.msh → 최신 파일 ..\rs\resource\mesh\bindhair_62.msh
   [같은 이름 메시 2개] hair_63.msh → 최신 파일 ..\rs\resource\mesh\hair_63.msh
+  [같은 이름 메시 2개] halfhair_63.msh → 최신 파일 ..\rs\resource\mesh\halfhair_63.msh
+  [같은 이름 메시 2개] bindhair_63.msh → 최신 파일 ..\rs\resource\mesh\bindhair_63.msh
   [같은 이름 메시 2개] hair_64.msh → 최신 파일 ..\rs\resource\mesh\hair_64.msh
+  [같은 이름 메시 2개] halfhair_64.msh → 최신 파일 ..\rs\resource\mesh\halfhair_64.msh
+  [같은 이름 메시 2개] bindhair_64.msh → 최신 파일 ..\rs\resource\mesh\bindhair_64.msh
+  [같은 이름 메시 2개] human_body.msh → 최신 파일 ..\rs\resource\mesh\human_body.msh
+  [같은 이름 메시 2개] human_body_02.msh → 최신 파일 ..\rs\resource\mesh\human_body_02.msh
+  [같은 이름 메시 2개] human_body_04.msh → 최신 파일 ..\rs\resource\mesh\human_body_04.msh
+  [같은 이름 메시 2개] human_body_03.msh → 최신 파일 ..\rs\resource\mesh\human_body_03.msh
+  [같은 이름 메시 2개] human_body_05.msh → 최신 파일 ..\rs\resource\mesh\human_body_05.msh
+  [같은 이름 메시 2개] human_body_07.msh → 최신 파일 ..\rs\resource\mesh\human_body_07.msh
+  [같은 이름 메시 2개] human_body_06.msh → 최신 파일 ..\rs\resource\mesh\human_body_06.msh
+  [같은 이름 메시 2개] human_body_08.msh → 최신 파일 ..\rs\resource\mesh\human_body_08.msh
+  [같은 이름 메시 2개] human_body_09.msh → 최신 파일 ..\rs\resource\mesh\human_body_09.msh
+  [같은 이름 메시 2개] human_body_10.msh → 최신 파일 ..\rs\resource\mesh\human_body_10.msh
+  [같은 이름 메시 2개] human_body_11.msh → 최신 파일 ..\rs\resource\mesh\human_body_11.msh
+  [같은 이름 메시 2개] human_body_12.msh → 최신 파일 ..\rs\resource\mesh\human_body_12.msh
+  [같은 이름 메시 2개] human_body_13.msh → 최신 파일 ..\rs\resource\mesh\human_body_13.msh
+  [같은 이름 메시 2개] human_body_15.msh → 최신 파일 ..\rs\resource\mesh\human_body_15.msh
+  [같은 이름 메시 2개] human_body_16.msh → 최신 파일 ..\rs\resource\mesh\human_body_16.msh
+  [기본옷 모델 정의 없음] m 17 에이스 푸른 기본옷(남)
+  [기본옷 모델 정의 없음] m 18 왕코형님 푸른 기본옷(남)
+  [기본옷 모델 정의 없음] m 19 광바타 푸른 기본옷(남)
+  [기본옷 모델 정의 없음] m 20 하로로 푸른 기본옷(남)
+  [기본옷 모델 정의 없음] m 21 개뤼씨 푸른 기본옷(남)
+  [기본옷 모델 정의 없음] m 22 개발자K 푸른 기본옷(남)
+  [기본옷 모델 정의 없음] m 23 유혁 붉은 기본옷(남)
+  [기본옷 모델 정의 없음] m 24 능력자 붉은 기본옷(남)
+  [기본옷 모델 정의 없음] m 25 에이스 붉은 기본옷(남)
+  [기본옷 모델 정의 없음] m 26 왕코형님 붉은 기본옷(남)
+  [기본옷 모델 정의 없음] m 27 광바타 붉은 기본옷(남)
+  [기본옷 모델 정의 없음] m 28 하로로 붉은 기본옷(남)
+  [기본옷 모델 정의 없음] m 29 개뤼씨 붉은 기본옷(남)
+  [기본옷 모델 정의 없음] m 30 개발자K 붉은 기본옷(남)
   [같은 이름 메시 2개] face_1_hw.msh → 최신 파일 ..\rs\resource\mesh\face_1_hw.msh
   [같은 이름 메시 2개] face_2_hw.msh → 최신 파일 ..\rs\resource\mesh\face_2_hw.msh
   [같은 이름 메시 2개] face_3_hw.msh → 최신 파일 ..\rs\resource\mesh\face_3_hw.msh
@@ -298,73 +454,248 @@
   [같은 이름 메시 2개] face_119_hw.msh → 최신 파일 ..\rs\resource\mesh\face_119_hw.msh
   [같은 이름 메시 2개] face_120_hw.msh → 최신 파일 ..\rs\resource\mesh\face_120_hw.msh
   [같은 이름 메시 2개] hair_01_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_01_hw.msh
+  [같은 이름 메시 2개] halfhair_01_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_01_hw.msh
+  [같은 이름 메시 2개] bindhair_01_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_01_hw.msh
   [같은 이름 메시 2개] hair_02_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_02_hw.msh
+  [같은 이름 메시 2개] halfhair_02_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_02_hw.msh
+  [같은 이름 메시 2개] bindhair_02_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_02_hw.msh
   [같은 이름 메시 2개] hair_03_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_03_hw.msh
+  [같은 이름 메시 2개] halfhair_03_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_03_hw.msh
+  [같은 이름 메시 2개] bindhair_03_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_03_hw.msh
   [같은 이름 메시 2개] hair_05_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_05_hw.msh
+  [같은 이름 메시 2개] halfhair_05_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_05_hw.msh
+  [같은 이름 메시 2개] bindhair_05_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_05_hw.msh
   [같은 이름 메시 2개] hair_07_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_07_hw.msh
+  [같은 이름 메시 2개] halfhair_07_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_07_hw.msh
+  [같은 이름 메시 2개] bindhair_07_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_07_hw.msh
   [같은 이름 메시 2개] hair_08_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_08_hw.msh
+  [같은 이름 메시 2개] halfhair_08_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_08_hw.msh
+  [같은 이름 메시 2개] bindhair_08_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_08_hw.msh
   [같은 이름 메시 2개] hair_10_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_10_hw.msh
+  [같은 이름 메시 2개] halfhair_10_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_10_hw.msh
+  [같은 이름 메시 2개] bindhair_10_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_10_hw.msh
   [같은 이름 메시 2개] hair_04_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_04_hw.msh
+  [같은 이름 메시 2개] halfhair_04_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_04_hw.msh
+  [같은 이름 메시 2개] bindhair_04_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_04_hw.msh
   [같은 이름 메시 2개] hair_12_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_12_hw.msh
+  [같은 이름 메시 2개] halfhair_12_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_12_hw.msh
+  [같은 이름 메시 2개] bindhair_12_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_12_hw.msh
   [같은 이름 메시 2개] hair_09_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_09_hw.msh
+  [같은 이름 메시 2개] halfhair_09_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_09_hw.msh
+  [같은 이름 메시 2개] bindhair_09_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_09_hw.msh
   [같은 이름 메시 2개] hair_11_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_11_hw.msh
+  [같은 이름 메시 2개] halfhair_11_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_11_hw.msh
+  [같은 이름 메시 2개] bindhair_11_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_11_hw.msh
   [같은 이름 메시 2개] hair_06_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_06_hw.msh
+  [같은 이름 메시 2개] halfhair_06_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_06_hw.msh
+  [같은 이름 메시 2개] bindhair_06_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_06_hw.msh
   [같은 이름 메시 2개] hair_13_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_13_hw.msh
+  [같은 이름 메시 2개] halfhair_13_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_13_hw.msh
+  [같은 이름 메시 2개] bindhair_13_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_13_hw.msh
   [같은 이름 메시 2개] hair_14_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_14_hw.msh
+  [같은 이름 메시 2개] halfhair_14_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_14_hw.msh
+  [같은 이름 메시 2개] bindhair_14_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_14_hw.msh
   [같은 이름 메시 2개] hair_15_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_15_hw.msh
+  [같은 이름 메시 2개] halfhair_15_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_15_hw.msh
+  [같은 이름 메시 2개] bindhair_15_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_15_hw.msh
   [같은 이름 메시 2개] hair_16_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_16_hw.msh
+  [같은 이름 메시 2개] halfhair_16_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_16_hw.msh
+  [같은 이름 메시 2개] bindhair_16_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_16_hw.msh
   [같은 이름 메시 2개] hair_17_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_17_hw.msh
+  [같은 이름 메시 2개] halfhair_17_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_17_hw.msh
+  [같은 이름 메시 2개] bindhair_17_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_17_hw.msh
   [같은 이름 메시 2개] hair_18_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_18_hw.msh
+  [같은 이름 메시 2개] halfhair_18_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_18_hw.msh
+  [같은 이름 메시 2개] bindhair_18_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_18_hw.msh
   [같은 이름 메시 2개] hair_19_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_19_hw.msh
+  [같은 이름 메시 2개] halfhair_19_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_19_hw.msh
+  [같은 이름 메시 2개] bindhair_19_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_19_hw.msh
   [같은 이름 메시 2개] hair_20_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_20_hw.msh
+  [같은 이름 메시 2개] halfhair_20_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_20_hw.msh
+  [같은 이름 메시 2개] bindhair_20_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_20_hw.msh
   [같은 이름 메시 2개] hair_21_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_21_hw.msh
+  [같은 이름 메시 2개] halfhair_21_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_21_hw.msh
+  [같은 이름 메시 2개] bindhair_21_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_21_hw.msh
   [같은 이름 메시 2개] hair_22_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_22_hw.msh
+  [같은 이름 메시 2개] halfhair_22_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_22_hw.msh
+  [같은 이름 메시 2개] bindhair_22_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_22_hw.msh
   [같은 이름 메시 2개] hair_23_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_23_hw.msh
+  [같은 이름 메시 2개] halfhair_23_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_23_hw.msh
+  [같은 이름 메시 2개] bindhair_23_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_23_hw.msh
   [같은 이름 메시 2개] hair_24_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_24_hw.msh
+  [같은 이름 메시 2개] halfhair_24_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_24_hw.msh
+  [같은 이름 메시 2개] bindhair_24_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_24_hw.msh
   [같은 이름 메시 2개] hair_25_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_25_hw.msh
+  [같은 이름 메시 2개] halfhair_25_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_25_hw.msh
+  [같은 이름 메시 2개] bindhair_25_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_25_hw.msh
   [같은 이름 메시 2개] hair_26_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_26_hw.msh
+  [같은 이름 메시 2개] halfhair_26_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_26_hw.msh
+  [같은 이름 메시 2개] bindhair_26_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_26_hw.msh
   [같은 이름 메시 2개] hair_27_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_27_hw.msh
+  [같은 이름 메시 2개] halfhair_27_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_27_hw.msh
+  [같은 이름 메시 2개] bindhair_27_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_27_hw.msh
   [같은 이름 메시 2개] hair_28_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_28_hw.msh
+  [같은 이름 메시 2개] halfhair_28_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_28_hw.msh
+  [같은 이름 메시 2개] bindhair_28_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_28_hw.msh
   [같은 이름 메시 2개] hair_29_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_29_hw.msh
+  [같은 이름 메시 2개] halfhair_29_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_29_hw.msh
+  [같은 이름 메시 2개] bindhair_29_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_29_hw.msh
   [같은 이름 메시 2개] hair_30_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_30_hw.msh
+  [같은 이름 메시 2개] halfhair_30_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_30_hw.msh
+  [같은 이름 메시 2개] bindhair_30_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_30_hw.msh
   [같은 이름 메시 2개] hair_31_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_31_hw.msh
+  [같은 이름 메시 2개] halfhair_31_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_31_hw.msh
+  [같은 이름 메시 2개] bindhair_31_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_31_hw.msh
   [같은 이름 메시 2개] hair_32_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_32_hw.msh
+  [같은 이름 메시 2개] halfhair_32_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_32_hw.msh
+  [같은 이름 메시 2개] bindhair_32_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_32_hw.msh
   [같은 이름 메시 2개] hair_33_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_33_hw.msh
+  [같은 이름 메시 2개] halfhair_33_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_33_hw.msh
+  [같은 이름 메시 2개] bindhair_33_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_33_hw.msh
   [같은 이름 메시 2개] hair_34_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_34_hw.msh
+  [같은 이름 메시 2개] halfhair_34_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_34_hw.msh
+  [같은 이름 메시 2개] bindhair_34_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_34_hw.msh
   [같은 이름 메시 2개] hair_35_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_35_hw.msh
+  [같은 이름 메시 2개] halfhair_35_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_35_hw.msh
+  [같은 이름 메시 2개] bindhair_35_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_35_hw.msh
   [같은 이름 메시 2개] hair_36_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_36_hw.msh
+  [같은 이름 메시 2개] halfhair_36_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_36_hw.msh
+  [같은 이름 메시 2개] bindhair_36_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_36_hw.msh
   [같은 이름 메시 2개] hair_37_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_37_hw.msh
+  [같은 이름 메시 2개] halfhair_37_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_37_hw.msh
+  [같은 이름 메시 2개] bindhair_37_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_37_hw.msh
   [같은 이름 메시 2개] hair_38_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_38_hw.msh
+  [같은 이름 메시 2개] halfhair_38_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_38_hw.msh
+  [같은 이름 메시 2개] bindhair_38_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_38_hw.msh
   [같은 이름 메시 2개] hair_39_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_39_hw.msh
+  [같은 이름 메시 2개] halfhair_39_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_39_hw.msh
+  [같은 이름 메시 2개] bindhair_39_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_39_hw.msh
   [같은 이름 메시 2개] hair_40_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_40_hw.msh
+  [같은 이름 메시 2개] halfhair_40_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_40_hw.msh
+  [같은 이름 메시 2개] bindhair_40_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_40_hw.msh
   [같은 이름 메시 2개] hair_41_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_41_hw.msh
+  [같은 이름 메시 2개] halfhair_41_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_41_hw.msh
+  [같은 이름 메시 2개] bindhair_41_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_41_hw.msh
   [같은 이름 메시 2개] hair_42_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_42_hw.msh
+  [같은 이름 메시 2개] halfhair_42_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_42_hw.msh
+  [같은 이름 메시 2개] bindhair_42_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_42_hw.msh
   [같은 이름 메시 2개] hair_43_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_43_hw.msh
+  [같은 이름 메시 2개] halfhair_43_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_43_hw.msh
+  [같은 이름 메시 2개] bindhair_43_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_43_hw.msh
   [같은 이름 메시 2개] hair_44_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_44_hw.msh
+  [같은 이름 메시 2개] halfhair_44_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_44_hw.msh
+  [같은 이름 메시 2개] bindhair_44_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_44_hw.msh
   [같은 이름 메시 2개] hair_45_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_45_hw.msh
+  [같은 이름 메시 2개] halfhair_45_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_45_hw.msh
+  [같은 이름 메시 2개] bindhair_45_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_45_hw.msh
   [같은 이름 메시 2개] hair_46_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_46_hw.msh
+  [같은 이름 메시 2개] halfhair_46_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_46_hw.msh
+  [같은 이름 메시 2개] bindhair_46_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_46_hw.msh
   [같은 이름 메시 2개] hair_47_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_47_hw.msh
+  [같은 이름 메시 2개] halfhair_47_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_47_hw.msh
+  [같은 이름 메시 2개] bindhair_47_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_47_hw.msh
   [같은 이름 메시 2개] hair_48_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_48_hw.msh
+  [같은 이름 메시 2개] halfhair_48_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_48_hw.msh
+  [같은 이름 메시 2개] bindhair_48_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_48_hw.msh
   [같은 이름 메시 2개] hair_49_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_49_hw.msh
+  [같은 이름 메시 2개] halfhair_49_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_49_hw.msh
+  [같은 이름 메시 2개] bindhair_49_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_49_hw.msh
   [같은 이름 메시 2개] hair_50_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_50_hw.msh
+  [같은 이름 메시 2개] halfhair_50_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_50_hw.msh
+  [같은 이름 메시 2개] bindhair_50_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_50_hw.msh
   [같은 이름 메시 2개] hair_51_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_51_hw.msh
+  [같은 이름 메시 2개] halfhair_51_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_51_hw.msh
+  [같은 이름 메시 2개] bindhair_51_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_51_hw.msh
   [같은 이름 메시 2개] hair_52_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_52_hw.msh
+  [같은 이름 메시 2개] halfhair_52_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_52_hw.msh
+  [같은 이름 메시 2개] bindhair_52_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_52_hw.msh
   [같은 이름 메시 2개] hair_53_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_53_hw.msh
+  [같은 이름 메시 2개] halfhair_53_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_53_hw.msh
+  [같은 이름 메시 2개] bindhair_53_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_53_hw.msh
   [같은 이름 메시 2개] hair_54_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_54_hw.msh
+  [같은 이름 메시 2개] halfhair_54_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_54_hw.msh
+  [같은 이름 메시 2개] bindhair_54_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_54_hw.msh
   [같은 이름 메시 2개] hair_55_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_55_hw.msh
+  [같은 이름 메시 2개] halfhair_55_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_55_hw.msh
+  [같은 이름 메시 2개] bindhair_55_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_55_hw.msh
   [같은 이름 메시 2개] hair_56_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_56_hw.msh
+  [같은 이름 메시 2개] halfhair_56_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_56_hw.msh
+  [같은 이름 메시 2개] bindhair_56_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_56_hw.msh
   [같은 이름 메시 2개] hair_57_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_57_hw.msh
+  [같은 이름 메시 2개] halfhair_57_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_57_hw.msh
+  [같은 이름 메시 2개] bindhair_57_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_57_hw.msh
   [같은 이름 메시 2개] hair_58_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_58_hw.msh
+  [같은 이름 메시 2개] halfhair_58_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_58_hw.msh
+  [같은 이름 메시 2개] bindhair_58_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_58_hw.msh
   [같은 이름 메시 2개] hair_59_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_59_hw.msh
+  [같은 이름 메시 2개] halfhair_59_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_59_hw.msh
+  [같은 이름 메시 2개] bindhair_59_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_59_hw.msh
   [같은 이름 메시 2개] hair_60_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_60_hw.msh
+  [같은 이름 메시 2개] halfhair_60_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_60_hw.msh
+  [같은 이름 메시 2개] bindhair_60_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_60_hw.msh
   [같은 이름 메시 2개] hair_61_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_61_hw.msh
+  [같은 이름 메시 2개] halfhair_61_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_61_hw.msh
+  [같은 이름 메시 2개] bindhair_61_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_61_hw.msh
   [같은 이름 메시 2개] hair_62_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_62_hw.msh
+  [같은 이름 메시 2개] halfhair_62_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_62_hw.msh
+  [같은 이름 메시 2개] bindhair_62_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_62_hw.msh
   [같은 이름 메시 2개] hair_63_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_63_hw.msh
+  [같은 이름 메시 2개] halfhair_63_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_63_hw.msh
+  [같은 이름 메시 2개] bindhair_63_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_63_hw.msh
   [같은 이름 메시 2개] hair_64_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_64_hw.msh
+  [같은 이름 메시 2개] halfhair_64_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_64_hw.msh
+  [같은 이름 메시 2개] bindhair_64_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_64_hw.msh
   [같은 이름 메시 2개] hair_65_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_65_hw.msh
+  [같은 이름 메시 2개] halfhair_65_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_65_hw.msh
+  [같은 이름 메시 2개] bindhair_65_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_65_hw.msh
   [같은 이름 메시 2개] hair_66_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_66_hw.msh
+  [같은 이름 메시 2개] halfhair_66_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_66_hw.msh
+  [같은 이름 메시 2개] bindhair_66_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_66_hw.msh
   [같은 이름 메시 2개] hair_67_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_67_hw.msh
+  [같은 이름 메시 2개] halfhair_67_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_67_hw.msh
+  [같은 이름 메시 2개] bindhair_67_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_67_hw.msh
   [같은 이름 메시 2개] hair_68_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_68_hw.msh
+  [같은 이름 메시 2개] halfhair_68_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_68_hw.msh
+  [같은 이름 메시 2개] bindhair_68_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_68_hw.msh
   [같은 이름 메시 2개] hair_69_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_69_hw.msh
+  [같은 이름 메시 2개] halfhair_69_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_69_hw.msh
+  [같은 이름 메시 2개] bindhair_69_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_69_hw.msh
   [같은 이름 메시 2개] hair_70_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_70_hw.msh
+  [같은 이름 메시 2개] halfhair_70_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_70_hw.msh
+  [같은 이름 메시 2개] bindhair_70_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_70_hw.msh
   [같은 이름 메시 2개] hair_71_hw.msh → 최신 파일 ..\rs\resource\mesh\hair_71_hw.msh
+  [같은 이름 메시 2개] halfhair_71_hw.msh → 최신 파일 ..\rs\resource\mesh\halfhair_71_hw.msh
+  [같은 이름 메시 2개] bindhair_71_hw.msh → 최신 파일 ..\rs\resource\mesh\bindhair_71_hw.msh
+  [같은 이름 메시 2개] basic_body_01_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_01_hw.msh
+  [같은 이름 메시 2개] basic_body_02_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_02_hw.msh
+  [같은 이름 메시 2개] basic_body_03_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_03_hw.msh
+  [같은 이름 메시 2개] basic_body_04_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_04_hw.msh
+  [같은 이름 메시 2개] basic_body_05_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_05_hw.msh
+  [같은 이름 메시 2개] basic_body_06_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_06_hw.msh
+  [같은 이름 메시 2개] basic_body_08_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_08_hw.msh
+  [같은 이름 메시 2개] basic_body_07_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_07_hw.msh
+  [같은 이름 메시 2개] basic_body_09_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_09_hw.msh
+  [같은 이름 메시 2개] basic_body_10_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_10_hw.msh
+  [같은 이름 메시 2개] basic_body_11_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_11_hw.msh
+  [같은 이름 메시 2개] basic_body_12_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_12_hw.msh
+  [같은 이름 메시 2개] basic_body_13_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_13_hw.msh
+  [같은 이름 메시 2개] custom_body.msh → 최신 파일 ..\rs\resource\mesh\custom_body.msh
+  [같은 이름 메시 2개] basic_body_15_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_15_hw.msh
+  [같은 이름 메시 2개] basic_body_16_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_16_hw.msh
+  [같은 이름 메시 2개] basic_body_17_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_17_hw.msh
+  [같은 이름 메시 2개] basic_body_18_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_18_hw.msh
+  [같은 이름 메시 2개] basic_body_19_hw.msh → 최신 파일 ..\rs\resource\mesh\basic_body_19_hw.msh
+  [기본옷 모델 정의 없음] w 20 에이스 푸른 기본옷(여)
+  [기본옷 모델 정의 없음] w 21 왕코형님 푸른 기본옷(여)
+  [기본옷 모델 정의 없음] w 22 광바타 푸른 기본옷(여)
+  [기본옷 모델 정의 없음] w 23 하로로 푸른 기본옷(여)
+  [기본옷 모델 정의 없음] w 24 개뤼씨 푸른 기본옷(여)
+  [기본옷 모델 정의 없음] w 25 개발자K 푸른 기본옷(여)
+  [기본옷 모델 정의 없음] w 26 유혁 붉은 기본옷(여)
+  [기본옷 모델 정의 없음] w 27 능력자 붉은 기본옷(여)
+  [기본옷 모델 정의 없음] w 28 에이스 붉은 기본옷(여)
+  [기본옷 모델 정의 없음] w 29 왕코형님 붉은 기본옷(여)
+  [기본옷 모델 정의 없음] w 30 광바타 붉은 기본옷(여)
+  [기본옷 모델 정의 없음] w 31 하로로 붉은 기본옷(여)
+  [기본옷 모델 정의 없음] w 32 개뤼씨 붉은 기본옷(여)
+  [기본옷 모델 정의 없음] w 33 개발자K 붉은 기본옷(여)
