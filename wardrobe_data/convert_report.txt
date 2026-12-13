@@ -1,0 +1,51 @@
+  [대기 모션 없음] 000_item.ini
+  [모션 변환 실패] savage_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 006: savage_delay.ani
+  [모션 변환 실패] army_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 010: army_delay.ani
+  [모션 변환 실패] guanyu_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 014: guanyu_delay.ani
+  [모션 변환 실패] capo_delay.ani: unpack_from requires a buffer of at least 1970238335 bytes for unpacking 8 bytes at offset 1970238327 (actual buffer size is 119749)
+  [모션 파일 없음] 049: capo_delay.ani
+  [모션 변환 실패] lucifer_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 081: lucifer_delay.ani
+  [모션 변환 실패] dragonslayer_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 119: dragonslayer_delay.ani
+  [모션 변환 실패] mephisto_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 169: mephisto_delay.ani
+  [모션 변환 실패] gunner_delay.ani: unpack_from requires a buffer of at least 1717986687 bytes for unpacking 8 bytes at offset 1717986679 (actual buffer size is 273099)
+  [모션 파일 없음] 170: gunner_delay.ani
+  [모션 변환 실패] omen_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 212: omen_delay.ani
+  [모션 변환 실패] guardian_delay.ani: unpack_from requires a buffer of at least 1717986687 bytes for unpacking 8 bytes at offset 1717986679 (actual buffer size is 48085)
+  [모션 파일 없음] 233: guardian_delay.ani
+  [모션 변환 실패] asura_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 246: asura_delay.ani
+  [모션 변환 실패] volcano_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 247: volcano_delay.ani
+  [모션 변환 실패] floria_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 248: floria_delay.ani
+  [모션 변환 실패] desperado_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 249: desperado_delay.ani
+  [모션 변환 실패] nuada_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 250: nuada_delay.ani
+  [모션 변환 실패] alchemist_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 251: alchemist_delay.ani
+  [모션 변환 실패] freischutz_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 252: freischutz_delay.ani
+  [모션 변환 실패] transcend_delay.ani: 모르는 ani 형식 0xfa0
+  [모션 파일 없음] 253: transcend_delay.ani
+  [모션 파일 없음] 514: guanyu_delay.ani
+  [모션 파일 없음] 555: savage_delay.ani
+  [모션 파일 없음] 559: army_delay.ani
+  [모션 파일 없음] 563: guanyu_delay.ani
+  [가중치 실패 정점 구조 해석 실패(ver=2000, flags=0x301)] costume_data/mesh/costume_036_cap_eff.glb
+  [가중치 실패 정점 구조 해석 실패(ver=2000, flags=0x301)] costume_data/mesh/costume_036_eff_01.glb
+  [가중치 실패 정점 구조 해석 실패(ver=2000, flags=0x301)] costume_data/mesh/costume_037_cap_eff.glb
+  [가중치 실패 정점 구조 해석 실패(ver=2000, flags=0x301)] costume_data/mesh/costume_037_eff_01.glb
+  [가중치 실패 정점 구조 해석 실패(ver=2000, flags=0x301)] costume_data/mesh/costume_038_cap_eff.glb
+  [가중치 실패 정점 구조 해석 실패(ver=2000, flags=0x301)] costume_data/mesh/costume_038_eff_01.glb
+  [가중치 실패 정점 구조 해석 실패(ver=2000, flags=0x301)] face_data/mesh/eff_eye_flow_blue.glb
+  [가중치 실패 정점 구조 해석 실패(ver=2000, flags=0x301)] face_data/mesh/eff_eye_flow_green.glb
+  [가중치 실패 정점 구조 해석 실패(ver=2000, flags=0x301)] face_data/mesh/eff_eye_flow_magenta.glb
+완료 138초

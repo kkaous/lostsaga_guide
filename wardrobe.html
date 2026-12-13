@@ -72,9 +72,9 @@ a{color:inherit}
 .gslot{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:10px 6px 8px;background:var(--panel);cursor:pointer;text-align:center;min-width:0}
 .gslot:hover{border-color:var(--steel)}
 .gslot.active{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
-.gico{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--steel) 22%,var(--panel-2)),var(--panel-2));border:2px solid color-mix(in srgb,var(--steel) 45%,var(--line))}
-.gico img{width:56px;height:56px;object-fit:contain;border-radius:50%}
-.gico .ph{font-size:12px;color:var(--muted);font-weight:700}
+.gico{position:relative;width:64px;height:64px;display:grid;place-items:center}
+.gico img{width:64px;height:64px;object-fit:contain}
+.gico .ph{width:56px;height:56px;display:grid;place-items:center;border-radius:10px;border:2px dashed var(--line);font-size:12px;color:var(--muted);font-weight:700}
 .gslot .lab{font-size:12px;font-weight:700;color:var(--muted)}
 .gslot .nm{font-size:12.5px;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gslot .nm.none{color:var(--muted)}
@@ -91,8 +91,8 @@ a{color:inherit}
 .deco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dslot{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:var(--panel);cursor:pointer;min-width:0}
 .dslot:hover{border-color:var(--steel)}
-.dico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);overflow:hidden;border:2px solid var(--line)}
-.dico img{width:48px;height:48px;object-fit:contain}
+.dico{width:52px;height:52px;display:grid;place-items:center}
+.dico img{width:52px;height:52px;object-fit:contain}
 .dico .sw{width:30px;height:30px;border-radius:50%;border:3px solid}
 .dslot .lab{font-size:11px;color:var(--muted);font-weight:700}
 .dslot .nm{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -199,8 +199,8 @@ dialog.pick::backdrop{background:rgb(10 14 20/.55)}
 .pk-grid.small button{flex-direction:column;text-align:center;gap:4px;padding:8px 4px}
 .pk-grid button:hover{border-color:var(--steel)}
 .pk-grid button[aria-selected=true]{border-color:var(--gold);background:var(--gold-soft)}
-.pk-grid .ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--panel-2);overflow:hidden}
-.pk-grid .ic img{width:42px;height:42px;object-fit:contain}
+.pk-grid .ic{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.pk-grid .ic img{width:44px;height:44px;object-fit:contain}
 .pk-grid .ic .sw{width:28px;height:28px;border-radius:50%;border:3px solid}
 .pk-grid .tx{min-width:0;line-height:1.3;flex:1}
 .pk-grid .tx b{display:block;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -263,6 +263,8 @@ dialog.pick::backdrop{background:rgb(10 14 20/.55)}
     <div class="toolbar">
       <button class="tb" id="tSpin" aria-pressed="false" title="자동 회전">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>자동 회전</button>
+      <button class="tb" id="tAnim" aria-pressed="true" title="무기를 고르면 그 용병의 대기 모션 (무기가 없으면 기본 자세)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M8 10l4-2 4 2M9 21l3-7 3 7"/></svg>대기 모션</button>
       <button class="tb" id="tOutline" aria-pressed="true" title="게임처럼 외곽선 표시">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>외곽선</button>
       <button class="tb" id="tFx" aria-pressed="true" title="빛나는 효과(이펙트) 표시">
@@ -347,14 +349,16 @@ dialog.pick::backdrop{background:rgb(10 14 20/.55)}
   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 }}
 </script>
-
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 /* ───────── 데이터 위치 (기존 세 페이지의 데이터를 그대로 씀) ───────── */
-const DIR = { gear:'geardesign_data/', cos:'costume_data/', face:'face_data/' };
+const DIR = { gear:'geardesign_data/', cos:'costume_data/', face:'face_data/', wd:'wardrobe_data/' };
+// 데이터 버전(json 의 generated)을 주소에 붙여서, 변환을 다시 한 뒤 브라우저가 옛 모델을 섞어 쓰지 않게 함
+const VER = {};
+const vurl = (base, f) => base + f + (VER[base] ? '?v=' + encodeURIComponent(VER[base]) : '');
 const SLOTS = ['weapon', 'helmet', 'armor', 'cloak'];             // 게임 장비창 순서
 const SLOT_KO = { weapon:'무기', helmet:'투구', armor:'갑옷', cloak:'망토' };
 const COS_OK = { helmet:true, armor:true, cloak:true };             // 코스튬을 덧입을 수 있는 칸
@@ -420,6 +424,7 @@ renderer.setAnimationLoop(() => {
     if (m.userData.dim != null) m.opacity = m.userData.dim;
   }
   if (hlMats.length){ const k = 0.16 + 0.12 * Math.sin(t * 4.5); for (const m of hlMats) m.emissive.setRGB(k, k * 0.72, k * 0.15); }
+  animStep(dt);
   if (state.fx) updateFx(dt);
   camAnim(); controls.update(); renderer.render(scene, camera);
 });
@@ -427,9 +432,9 @@ renderer.setAnimationLoop(() => {
 /* ───────── 모델 불러오기 ───────── */
 const gltf = new GLTFLoader(), texLoader = new THREE.TextureLoader();
 const meshCache = new Map(), texCache = new Map();
-const loadGLB = (base, f) => { const u = base + f; if (!meshCache.has(u)) meshCache.set(u, gltf.loadAsync(u)); return meshCache.get(u); };
+const loadGLB = (base, f) => { const u = vurl(base, f); if (!meshCache.has(u)) meshCache.set(u, gltf.loadAsync(u)); return meshCache.get(u); };
 function prepTex(t){ t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
-const loadTex = (base, f) => { const u = base + f; if (!texCache.has(u)) texCache.set(u, texLoader.loadAsync(u).then(prepTex)); return texCache.get(u); };
+const loadTex = (base, f) => { const u = vurl(base, f); if (!texCache.has(u)) texCache.set(u, texLoader.loadAsync(u).then(prepTex)); return texCache.get(u); };
 
 const curDeco = () => state.deco[state.gender];
 const FD = () => G.face?.[state.gender];
@@ -464,8 +469,10 @@ const texUsers = new Map(); // 장비 텍스처 이름 → 그 텍스처를 쓰�
 
 /* opt: { slot: 장비 칸 이름(스킨 교체·위치 표시용) } */
 async function buildModel(base, file, mats, opt = {}){
-  const g = (await loadGLB(base, file)).scene.clone(true);
+  const gl = await loadGLB(base, file), ex = gl.parser?.json?.meshes?.[0]?.extras;
+  const g = gl.scene.clone(true);
   const meshes = []; g.traverse(o => o.isMesh && meshes.push(o));
+  for (const o of meshes) registerSkin(o.geometry, ex);
   const sk = skinItem(), skinOl = sk ? c01(sk.outline) : null;
   for (const o of meshes){
     const info = mats[parseInt((o.material.name || 'm0').slice(1)) || 0] || {};
@@ -547,8 +554,9 @@ async function buildFx(base, list, bones){
   const boneMat = name => { const b = bones?.[name] || bones?.['bip01'], m = new THREE.Matrix4(); if (b) m.set(...b); return m; };
   for (const e of list || []){
     const Gp = new THREE.Group(); Gp.matrixAutoUpdate = false;
-    Gp.matrix.copy(toThree(boneMat(e.bone).multiply(new THREE.Matrix4().compose(new THREE.Vector3(...e.pos), gq(e.rot).normalize(), new THREE.Vector3(1,1,1)))));
-    const sys = { e, G:Gp, parts:[], acc:0 };
+    const baseM = boneMat(e.bone).multiply(new THREE.Matrix4().compose(new THREE.Vector3(...e.pos), gq(e.rot).normalize(), new THREE.Vector3(1,1,1)));
+    Gp.matrix.copy(toThree(baseM));
+    const sys = { e, G:Gp, parts:[], acc:0, baseM, bone:String(bones?.[e.bone] ? e.bone : 'bip01').toLowerCase() };   // baseM·bone = 대기 모션 때 뼈 따라가기
     if (e.kind === 'm'){
       const model = await buildModel(base, e.file, e.materials).catch(() => null); if (!model) continue;
       model.traverse(o => { if (o.isMesh && !o.userData.outline) o.userData.fx = true; });
@@ -755,9 +763,200 @@ async function rebuild(){
     root.traverse(o => { if (o.userData.outline) o.visible = state.outline; if (o.userData.fx && !o.userData.particle) o.visible = state.fx; });
     msg('');
     if (gd !== state.gender) return;
+    await refreshAnim();
+    if (my !== token) return;
     applyHighlight();
     if (firstFrame){ firstFrame = false; frame(true); }
   } catch(e){ console.error(e); if (my === token) msg('모델을 불러오지 못했어요.'); }
+}
+
+/* ───────── 대기 모션 (2026-12-14) ─────────
+   무기를 고르면 그 용병의 delay_animation (게임 파일 그대로, wardrobe_data), 무기가 없으면 기본 자세(바인드 = lostsaga.xyz 장비 페이지).
+   모델은 이미 캐릭터 체형에 맞춰 구워져 있음(정점 = 원래 정점 × normal⁻¹ × 캐릭터 행렬, 가중합).
+   → 원래 정점을 되살린 뒤  정점' = Σ w · 원래 × normal⁻¹ × 캐릭터 행렬 × 바인드 강체⁻¹ × 자세 강체  (행벡터, posebake.posed_rebind 와 같은 식)
+   CPU 에서 계산해서 외곽선·덧그림 재질도 그대로 따라감. */
+const ANIM = { data:null, sk:{}, clips:new Map(), clip:null, name:null, t:0, on: pref('wd.anim', '1') === '1', pose:{} };
+const skinGeo = new Map();   // 위치 버퍼 → 스키닝 정보
+const m4 = () => new Float64Array(16);
+function mmul(A, B, o = m4()){ // 행 우선, 행벡터 규칙 (v·A·B)
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++){
+    o[i*4+j] = A[i*4]*B[j] + A[i*4+1]*B[4+j] + A[i*4+2]*B[8+j] + A[i*4+3]*B[12+j]; }
+  return o;
+}
+function minv(m){
+  const a = Array.from(m), r = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+  for (let c = 0; c < 4; c++){
+    let p = c; for (let k = c + 1; k < 4; k++) if (Math.abs(a[k*4+c]) > Math.abs(a[p*4+c])) p = k;
+    for (let j = 0; j < 4; j++){ [a[c*4+j], a[p*4+j]] = [a[p*4+j], a[c*4+j]]; [r[c*4+j], r[p*4+j]] = [r[p*4+j], r[c*4+j]]; }
+    const pv = a[c*4+c] || 1e-12;
+    for (let j = 0; j < 4; j++){ a[c*4+j] /= pv; r[c*4+j] /= pv; }
+    for (let k = 0; k < 4; k++) if (k !== c){ const f = a[k*4+c]; if (!f) continue;
+      for (let j = 0; j < 4; j++){ a[k*4+j] -= f * a[c*4+j]; r[k*4+j] -= f * r[c*4+j]; } }
+  }
+  return Float64Array.from(r);
+}
+function localRow(q, t, o = m4()){ // 열벡터 규칙 [R t] 의 전치 = 행벡터 규칙
+  const [x, y, z, w] = q;
+  o[0] = 1-2*(y*y+z*z); o[1] = 2*(x*y+z*w);   o[2] = 2*(x*z-y*w);   o[3] = 0;
+  o[4] = 2*(x*y-z*w);   o[5] = 1-2*(x*x+z*z); o[6] = 2*(y*z+x*w);   o[7] = 0;
+  o[8] = 2*(x*z+y*w);   o[9] = 2*(y*z-x*w);   o[10] = 1-2*(x*x+y*y); o[11] = 0;
+  o[12] = t[0]; o[13] = t[1]; o[14] = t[2]; o[15] = 1;
+  return o;
+}
+function prepSkeleton(g){
+  if (ANIM.sk[g]) return ANIM.sk[g];
+  const S = ANIM.data.skeleton, bones = S[g], nrm = new Map(S.n.map(b => [b.n.toLowerCase(), b]));
+  const sk = { bones, idx:new Map(), Br:[], Bi:[], K:[], C:[], P:[], D:[], R:[], rootScale: bones[0].t[1] / (S.n[0].t[1] || 1) };
+  bones.forEach((b, i) => {
+    sk.idx.set(b.n.toLowerCase(), i);
+    const L = localRow(b.q, b.t), Br = b.p >= 0 ? mmul(L, sk.Br[b.p]) : L;
+    sk.Br[i] = Br; sk.Bi[i] = minv(Br);
+    const n = nrm.get(b.n.toLowerCase());
+    sk.K[i] = n ? mmul(minv(Float64Array.from(n.M)), Float64Array.from(b.M)) : null;   // normal⁻¹ × 캐릭터
+    sk.C[i] = sk.K[i] ? mmul(sk.K[i], sk.Bi[i]) : null;
+    sk.P[i] = Br.slice(); sk.D[i] = m4(); sk.D[i][0] = sk.D[i][5] = sk.D[i][10] = sk.D[i][15] = 1; sk.R[i] = m4();
+  });
+  return ANIM.sk[g] = sk;
+}
+// 모델 하나(위치 버퍼 단위) 준비: 원래 정점 되살리기 + 뼈마다 (원래 × C) 미리 계산
+function registerSkin(geo, ex){
+  const pa = geo.attributes.position, ji = geo.attributes.skinIndex, wi = geo.attributes.skinWeight;
+  if (!ANIM.data || !pa || !ji || !wi || !ex?.bones?.length || skinGeo.has(pa)) { if (pa && skinGeo.has(pa)) skinGeo.get(pa).geos.add(geo); return; }
+  const g = ex.g === 'w' ? 'w' : 'm', sk = prepSkeleton(g), na = geo.attributes.normal, n = pa.count;
+  const map = ex.bones.map(b => sk.idx.get(String(b).toLowerCase()) ?? -1);
+  const bi = new Int16Array(n * 4), bw = new Float32Array(n * 4), U = new Float32Array(n * 12);
+  const basePos = Float32Array.from(pa.array), baseNrm = na ? Float32Array.from(na.array) : null;
+  const B = m4();
+  for (let v = 0; v < n; v++){
+    let tw = 0; const ws = [wi.getX(v), wi.getY(v), wi.getZ(v), wi.getW(v)], js = [ji.getX(v), ji.getY(v), ji.getZ(v), ji.getW(v)];
+    for (let k = 0; k < 4; k++){ const b = map[js[k]] ?? -1; bi[v*4+k] = ws[k] > 0 ? b : -2; if (ws[k] > 0) tw += ws[k]; }
+    B.fill(0);
+    for (let k = 0; k < 4; k++){
+      const w = bi[v*4+k] === -2 ? 0 : ws[k] / (tw || 1); bw[v*4+k] = w; if (!w) continue;
+      const K = bi[v*4+k] >= 0 ? sk.K[bi[v*4+k]] : null;
+      if (K) for (let e = 0; e < 16; e++) B[e] += w * K[e]; else { B[0] += w; B[5] += w; B[10] += w; B[15] += w; }
+    }
+    const Bi = minv(B), x = pa.getX(v), y = pa.getY(v), z = -pa.getZ(v);   // glb 는 z 반전
+    const ox = x*Bi[0] + y*Bi[4] + z*Bi[8] + Bi[12], oy = x*Bi[1] + y*Bi[5] + z*Bi[9] + Bi[13], oz = x*Bi[2] + y*Bi[6] + z*Bi[10] + Bi[14];
+    for (let k = 0; k < 4; k++){
+      const b = bi[v*4+k], C = b >= 0 ? sk.C[b] : null, o = v*12 + k*3;
+      if (!bw[v*4+k]) continue;
+      if (!C){ U[o] = x; U[o+1] = y; U[o+2] = z; bi[v*4+k] = -1; continue; }   // 뼈대에 없는 뼈 = 안 움직임
+      U[o] = ox*C[0] + oy*C[4] + oz*C[8] + C[12]; U[o+1] = ox*C[1] + oy*C[5] + oz*C[9] + C[13]; U[o+2] = ox*C[2] + oy*C[6] + oz*C[10] + C[14];
+    }
+  }
+  skinGeo.set(pa, { pa, na, g, bi, bw, U, basePos, baseNrm, geos:new Set([geo]), posed:false, used:false });
+}
+function parseClip(buf){
+  const dv = new DataView(buf); let o = 4;
+  const nb = dv.getUint16(o, true), nf = dv.getUint16(o + 2, true), fps = dv.getFloat32(o + 4, true), len = dv.getFloat32(o + 8, true); o += 12;
+  const root = new Float32Array(nf * 3); for (let i = 0; i < nf * 3; i++, o += 4) root[i] = dv.getFloat32(o, true);
+  const tracks = new Map(), td = new TextDecoder('latin1');
+  for (let b = 0; b < nb; b++){
+    const L = dv.getUint8(o); const name = td.decode(new Uint8Array(buf, o + 1, L)).toLowerCase(); o += 1 + L;
+    const mode = dv.getUint8(o); o += 1; const cnt = (mode ? nf : 1) * 4, q = new Float32Array(cnt);
+    for (let i = 0; i < cnt; i++, o += 2) q[i] = dv.getInt16(o, true) / 32767;
+    tracks.set(name, { frames: mode ? nf : 1, q });
+  }
+  return { nf, fps, len, root, tracks };
+}
+function loadClip(name){
+  if (!ANIM.clips.has(name)) ANIM.clips.set(name, fetch(vurl(DIR.wd, 'anim/' + name + '.bin')).then(r => { if (!r.ok) throw new Error(name); return r.arrayBuffer(); })
+    .then(parseClip).catch(e => { console.warn('모션 없음', name, e); return null; }));
+  return ANIM.clips.get(name);
+}
+function wantedClip(){
+  if (!ANIM.data || !ANIM.on) return null;
+  const it = wornGear('weapon'); if (!it) return null;              // 무기 없음 = 기본 자세
+  const m = ANIM.data.mercs?.[String(it.mercCode || '').padStart(3, '0')];
+  return m ? (state.gender === 'w' ? m.w || m.m : m.m) : null;
+}
+let animTok = 0;
+async function refreshAnim(){
+  const name = wantedClip(), my = ++animTok;
+  // 장면에서 빠진 모델은 기본 자세로 되돌림 (같은 모델을 나중에 다시 써도 바르게)
+  const live = new Set(); root.traverse(o => { if (o.isMesh && o.geometry?.attributes.position) live.add(o.geometry.attributes.position); });
+  for (const s of skinGeo.values()){ s.used = live.has(s.pa); if (!s.used || !name) restorePose(s); }
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = !name; });
+  if (!name){ ANIM.clip = null; ANIM.name = null; resetFxPose(); $('#tAnim')?.classList.toggle('idle', true); return; }
+  $('#tAnim')?.classList.toggle('idle', false);
+  if (name === ANIM.name && ANIM.clip) return;
+  const clip = await loadClip(name);
+  if (my !== animTok) return;
+  ANIM.clip = clip; ANIM.name = clip ? name : null; ANIM.t = 0;
+  if (!clip) for (const s of skinGeo.values()) restorePose(s);
+}
+function restorePose(s){
+  if (!s.posed) return;
+  s.pa.array.set(s.basePos); s.pa.needsUpdate = true;
+  if (s.na && s.baseNrm){ s.na.array.set(s.baseNrm); s.na.needsUpdate = true; }
+  for (const g of s.geos) g.computeBoundingSphere();
+  s.posed = false;
+}
+const nlerp = (q, i0, i1, u, out) => {
+  let ax = q[i0], ay = q[i0+1], az = q[i0+2], aw = q[i0+3], bx = q[i1], by = q[i1+1], bz = q[i1+2], bw = q[i1+3];
+  if (ax*bx + ay*by + az*bz + aw*bw < 0){ bx = -bx; by = -by; bz = -bz; bw = -bw; }
+  const x = ax + (bx - ax) * u, y = ay + (by - ay) * u, z = az + (bz - az) * u, w = aw + (bw - aw) * u, l = Math.hypot(x, y, z, w) || 1;
+  out[0] = x / l; out[1] = y / l; out[2] = z / l; out[3] = w / l; return out;
+};
+function poseSkeleton(sk, clip, tms){
+  const f = (tms / 1000 * clip.fps) % clip.nf, i0 = Math.floor(f), i1 = (i0 + 1) % clip.nf, u = f - i0;
+  const q = [0,0,0,1], t = [0,0,0], L = m4();
+  sk.bones.forEach((b, i) => {
+    const tr = clip.tracks.get(b.n.toLowerCase());
+    if (tr) nlerp(tr.q, tr.frames > 1 ? i0 * 4 : 0, tr.frames > 1 ? i1 * 4 : 0, tr.frames > 1 ? u : 0, q); else { q[0] = b.q[0]; q[1] = b.q[1]; q[2] = b.q[2]; q[3] = b.q[3]; }
+    if (i === 0 && !window.__noRootMotion) for (let k = 0; k < 3; k++) t[k] = (clip.root[i0*3+k] + (clip.root[i1*3+k] - clip.root[i0*3+k]) * u) * sk.rootScale;
+    else { t[0] = b.t[0]; t[1] = b.t[1]; t[2] = b.t[2]; }
+    localRow(q, t, L);
+    if (b.p >= 0) mmul(L, sk.P[b.p], sk.P[i]); else sk.P[i].set(L);
+    mmul(sk.Bi[i], sk.P[i], sk.D[i]);                 // 바인드 → 자세 (강체)
+  });
+}
+function skinStep(s, sk){
+  const P = sk.P, n = s.pa.count, pos = s.pa.array, nr = s.na?.array, bn = s.baseNrm;
+  for (let v = 0; v < n; v++){
+    let x = 0, y = 0, z = 0, nx = 0, ny = 0, nz = 0;
+    const ax = bn ? bn[v*3] : 0, ay = bn ? bn[v*3+1] : 0, az = bn ? -bn[v*3+2] : 0;
+    for (let k = 0; k < 4; k++){
+      const w = s.bw[v*4+k]; if (!w) continue;
+      const b = s.bi[v*4+k], o = v*12 + k*3, ux = s.U[o], uy = s.U[o+1], uz = s.U[o+2];
+      if (b < 0){ x += w * ux; y += w * uy; z += w * uz; nx += w * ax; ny += w * ay; nz += w * az; continue; }
+      const M = P[b], D = sk.D[b];
+      x += w * (ux*M[0] + uy*M[4] + uz*M[8] + M[12]); y += w * (ux*M[1] + uy*M[5] + uz*M[9] + M[13]); z += w * (ux*M[2] + uy*M[6] + uz*M[10] + M[14]);
+      nx += w * (ax*D[0] + ay*D[4] + az*D[8]); ny += w * (ax*D[1] + ay*D[5] + az*D[9]); nz += w * (ax*D[2] + ay*D[6] + az*D[10]);
+    }
+    pos[v*3] = x; pos[v*3+1] = y; pos[v*3+2] = -z;
+    if (nr){ const l = Math.hypot(nx, ny, nz) || 1; nr[v*3] = nx / l; nr[v*3+1] = ny / l; nr[v*3+2] = -nz / l; }
+  }
+  s.pa.needsUpdate = true; if (s.na) s.na.needsUpdate = true;
+  s.posed = true;
+  if ((s.bs = (s.bs || 0) + 1) % 10 === 1) for (const g of s.geos) g.computeBoundingSphere();
+}
+const _fxM = new THREE.Matrix4(), _fxD = new THREE.Matrix4();
+function fxPose(sk){
+  for (const s of fxSystems){
+    if (!s.baseM) continue;
+    const i = sk ? (sk.idx.get(s.bone) ?? sk.idx.get('bip01')) : undefined;
+    if (i == null){ s.G.matrix.copy(toThree(s.baseM)); continue; }
+    const D = sk.D[i];   // 행벡터 → 열벡터 (전치)
+    _fxD.set(D[0], D[4], D[8], D[12], D[1], D[5], D[9], D[13], D[2], D[6], D[10], D[14], D[3], D[7], D[11], D[15]);
+    s.G.matrix.copy(toThree(_fxM.multiplyMatrices(_fxD, s.baseM)));
+  }
+}
+function resetFxPose(){ fxPose(null); }
+function animStep(dt){
+  const clip = ANIM.clip; if (!clip) return;
+  ANIM.t += dt * 1000;
+  const sk = prepSkeleton(state.gender);
+  const done = new Set();
+  for (const s of skinGeo.values()){
+    if (!s.used) continue;
+    const ks = prepSkeleton(s.g);
+    if (!done.has(s.g)){ poseSkeleton(ks, clip, ANIM.t); done.add(s.g); }
+    skinStep(s, ks);
+  }
+  if (!done.has(state.gender)) poseSkeleton(sk, clip, ANIM.t);
+  fxPose(sk);
 }
 
 /* ───────── 카메라 ───────── */
@@ -819,7 +1018,7 @@ function renderGear(){
 function decoIcon(t, it){
   if (t === 'gender') return `<span style="font-size:22px">${state.gender === 'w' ? '♀' : '♂'}</span>`;
   if (!it) return '';
-  if (t === 'skin') return `<span class="sw" style="background:${rgb(it.color)};border-color:${rgb(it.outline)}"></span>`;
+  if (t === 'skin' && !faceIcon(it)) return `<span class="sw" style="background:${rgb(it.color)};border-color:${rgb(it.outline)}"></span>`;
   return faceIcon(it) ? `<img alt="" src="${faceIcon(it)}" loading="lazy">` : '';
 }
 function renderDeco(){
@@ -1055,7 +1254,7 @@ function applyHighlight(){
     if (part){
       const om = m.clone(); om.polygonOffset = true; om.polygonOffsetFactor = -1; om.polygonOffsetUnits = -4;
       om.wireframe = m.wireframe;
-      const ov = new THREE.Mesh(subGeometry(o.geometry, ids), om); ov.userData.overlay = true;
+      const ov = new THREE.Mesh(subGeometry(o.geometry, ids), om); ov.userData.overlay = true; ov.frustumCulled = false;
       o.add(ov); overlays.push(ov);
       if (state.hl === 'ghost' && om.emissive) hlMats.push(om);
     }
@@ -1356,6 +1555,8 @@ async function uvGuide(s, lineOnly){
 /* ───────── 툴바 ───────── */
 function toggle(id, key, fn){ $(id).onclick = e => { state[key] = !state[key]; e.currentTarget.setAttribute('aria-pressed', state[key]); fn(state[key]); }; }
 toggle('#tSpin', 'spin', v => controls.autoRotate = v);
+$('#tAnim').setAttribute('aria-pressed', ANIM.on);
+$('#tAnim').onclick = e => { ANIM.on = !ANIM.on; savePref('wd.anim', ANIM.on ? '1' : '0'); e.currentTarget.setAttribute('aria-pressed', ANIM.on); refreshAnim(); };
 toggle('#tOutline', 'outline', () => { root.traverse(o => { if (o.userData.outline) o.visible = state.outline; }); applyHighlight(); });
 toggle('#tFx', 'fx', () => { root.traverse(o => { if (o.userData.fx && !o.userData.particle) o.visible = state.fx; }); applyHighlight(); });
 toggle('#tNight', 'night', v => { stage.classList.toggle('night', v); syncBg(); });
@@ -1369,12 +1570,15 @@ async function getJSON(u){ const r = await fetch(u, { cache:'no-cache' }); if (!
 async function init(){
   if (location.protocol === 'file:'){ msg('파일을 더블클릭해서 열면 데이터를 못 불러와요.<br>GitHub Pages 주소로 열어 주세요.'); return; }
   msg('데이터를 불러오는 중… (장비 데이터가 커서 처음엔 조금 걸려요)');
-  const [gear, cos, face] = await Promise.all([
+  const [gear, cos, face, wd] = await Promise.all([
     getJSON(DIR.gear + 'items.json').catch(e => { console.error(e); return null; }),
     getJSON(DIR.cos + 'costumes.json').catch(e => { console.error(e); return null; }),
-    getJSON(DIR.face + 'face.json').catch(e => { console.error(e); return null; })]);
+    getJSON(DIR.face + 'face.json').catch(e => { console.error(e); return null; }),
+    getJSON(DIR.wd + 'anims.json').catch(() => null)]);
   if (!gear || !face){ msg('데이터를 불러오지 못했어요.<br><small>geardesign_data · face_data 폴더가 같이 올라갔는지 확인해 주세요.</small>'); return; }
-  G.gear = gear; G.cos = cos; G.face = face;
+  G.gear = gear; G.cos = cos; G.face = face; ANIM.data = wd?.skeleton ? wd : null;
+  VER[DIR.gear] = gear.generated; VER[DIR.face] = face.generated; if (cos) VER[DIR.cos] = cos.generated; if (wd) VER[DIR.wd] = wd.generated;
+  $('#tAnim').hidden = !ANIM.data;
   for (const it of gear.items) gearById.set(it.code, it);
   for (const p of cos?.packs || []) packById.set(p.id, p);
   for (const g of ['m','w']) state.deco[g] = { ...(face[g]?.default || {}) };
