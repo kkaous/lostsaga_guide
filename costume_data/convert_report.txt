@@ -1,5 +1,5 @@
 [자세] custom_pose_01.ani 적용
-[체형] normal.skl → human_man.skl / human_woman.skl 적용, 자세 custom_pose_01.ani
+[체형] normal.skl → human_man.skl / human_woman.skl 적용, 기본 자세
 아이템 정의 3107개 읽음 (751개 파일)
   [같은 이름 메시 2개] costume_2016monkey_body.msh → 최신 파일 ..\rs\resource\mesh\costume_2016monkey_body.msh
   [같은 이름 메시 2개] costume_2016monkey_body_hw.msh → 최신 파일 ..\rs\resource\mesh\costume_2016monkey_body_hw.msh
