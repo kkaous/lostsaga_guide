@@ -761,7 +761,9 @@ function hairMode(){
   code = code.trim();
   return code === '1' ? 'none' : code === '2' ? 'bind' : code === '3' ? 'full' : 'half';
 }
-function hideFace(){ const h = effective('helmet'); return !!h && !!(h.it.noFace); }
+// invisible_face: [남, 여] (게임 1 = 둘 다, 2 = 남자만). 예전 데이터(true/false)도 받음
+function hideFace(){ const h = effective('helmet'); if (!h) return false; const v = h.it.noFace;
+  return Array.isArray(v) ? !!v[state.gender === 'w' ? 1 : 0] : !!v; }
 function hairMats(hair, part){
   const col = hair.colors?.[curDeco().hairColor] || hair.colors?.['1'] || Object.values(hair.colors || {})[0];
   return part.materials.map((m, i) => (part.slots || []).includes(i) && col
