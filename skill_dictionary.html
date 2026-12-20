@@ -109,6 +109,9 @@ th.num{text-align:right}
 .cd-p.cd-diff{border-color:var(--g-r)}
 .cd-ok{font-style:normal;font-size:10.5px;color:var(--muted)}
 .cdtip-n{opacity:.8;font-size:11px}
+.cd-p[data-cd]{cursor:copy}
+.cdtip-c{font-size:10.5px;opacity:.6}
+.cdcopy{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 32px);pointer-events:none}
 .growth{margin:14px 0 4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 12px}
 .growth summary{cursor:pointer;padding:11px 0;font-weight:700;color:var(--ink)}
 .growth summary small{font-weight:400;color:var(--muted);margin-left:6px}
@@ -609,7 +612,7 @@ growthTable();
     var h=document.createElement('b'); h.textContent=el.getAttribute('data-cdh')||'쿨타임 (육성 수치별)'; tip.appendChild(h);
     var row=document.createElement('div'); row.className='cdtip-row';
     v.split(' · ').forEach(function(x){var sp=document.createElement('span'); sp.textContent=x; row.appendChild(sp);}); tip.appendChild(row);
-    var n=el.getAttribute('data-cdn'); if(n){var nd=document.createElement('div'); nd.className='cdtip-n'; nd.textContent=n; tip.appendChild(nd);} }
+    var n=el.getAttribute('data-cdn'); if(n){var nd=document.createElement('div'); nd.className='cdtip-n'; nd.textContent=n; tip.appendChild(nd);}  if(el.classList.contains('cd-p')){var c=document.createElement('div'); c.className='cdtip-c'; c.textContent='클릭하면 복사'; tip.appendChild(c);} }
   function place(x,y){ var r=tip.getBoundingClientRect(), W=window.innerWidth, H=window.innerHeight;
     var nx=x+14, ny=y+16; if(nx+r.width>W-8) nx=Math.max(8,x-r.width-14); if(ny+r.height>H-8) ny=Math.max(8,y-r.height-12);
     tip.style.left=nx+'px'; tip.style.top=ny+'px'; }
@@ -617,6 +620,23 @@ growthTable();
     if(el===cur) return; cur=el; if(!el){tip.hidden=true;return;} fill(el); tip.hidden=false; place(e.clientX,e.clientY); });
   document.addEventListener('pointermove',function(e){ if(cur&&e.pointerType==='mouse') place(e.clientX,e.clientY); });
   window.addEventListener('scroll',function(){ if(cur){tip.hidden=true;cur=null;} },{passive:true});
+})();
+</script>
+<div class="cdcopy" id="cdcopy" hidden></div>
+<script>
+(function(){
+  var box=document.getElementById('cdcopy'), tm=null;
+  function show(t){ box.textContent=t; box.hidden=false; clearTimeout(tm); tm=setTimeout(function(){box.hidden=true;},1800); }
+  function copy(t){
+    if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(ok,no){ var a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0';
+      document.body.appendChild(a); a.select(); try{ document.execCommand('copy')?ok():no(); }catch(e){no(e);} a.remove(); });
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('.cd-p[data-cd]'); if(!el) return;
+    var t=el.getAttribute('data-cd').split(' · ').join(', ');
+    copy(t).then(function(){ show('복사됨: '+t); },function(){ show('복사하지 못했어요'); });
+  });
 })();
 </script>
 </body></html>
