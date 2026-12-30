@@ -806,6 +806,8 @@ async function rebuild(){
       const e = eff[k];
       if (e?.kind === 'gear') for (const p of partsOf(e.v)) add(buildModel(DIR.gear, p.file, p.materials, { slot:k }), 'gear', { slot:k });
       if (e?.kind === 'cos') for (const p of cosParts(e.it)) add(buildModel(DIR.cos, p.file, p.materials), 'cos', { slot:k });
+      // 장비 장착 이펙트 (모델 없이 이펙트로만 보이는 장비, 예: 2016 고대정령장신구)
+      if (e?.kind === 'gear' && cosFx(e.it).length) add(buildFx(DIR.gear, cosFx(e.it), (G.cos || G.face)?.bones), 'fx', { slot:k });
       const c = wornCos(k);
       if (c && cosFx(c).length) add(buildFx(DIR.cos, cosFx(c), G.cos.bones), 'fx', { slot:k });
     }
